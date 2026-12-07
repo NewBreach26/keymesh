@@ -23,8 +23,9 @@
 
 全套 **桌面端 + 手机端（深色/浅色双主题）** 高保真 HTML 原型与设计规范已就绪：
 
-- **本地一键浏览**：克隆仓库后直接用浏览器打开 [docs/index.html](docs/index.html) 即可在左侧切换全部 **28 个页面**（支持深/浅色一键对照、桌面 `1280×800` 与手机 `390×844` 视口切换）。
-- **在线预览（GitHub Pages）**：在仓库 `Settings → Pages` 中将源设置为 `Branch: main` + `/docs` 目录后，即可通过 `https://newbreach26.github.io/keymesh/` 在线访问完整交互总览页。
+- **在线交互预览（GitHub Pages）**：👉 **[点击打开在线 UI 原型总览 (https://newbreach26.github.io/keymesh/)](https://newbreach26.github.io/keymesh/)**  
+  *（首次需在仓库 `Settings → Pages → Branch` 选择 `main` + `/docs` 并点击 `Save` 开启；注意：在 GitHub 代码列表里直接点 `.html` 文件只会显示源码，请通过上方 Pages 链接或本地浏览器打开。）*
+- **本地一键浏览**：克隆或下载后，直接在电脑资源管理器用浏览器打开 `docs/index.html` 即可切换全部 **28 个页面**（支持深/浅色一键对照、桌面 `1280×800` 与手机 `390×844` 视口切换）。
 
 ### 页面索引
 
