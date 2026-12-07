@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "crates/keymesh-core",
+    "crates/keymesh-net",
+    "crates/keymesh-app",
+]
+resolver = "2"

@@ -1,0 +1,24 @@
+[package]
+name = "keymesh-core"
+version = "0.1.0"
+edition = "2021"
+description = "KeyMesh core: encrypted vault, password generator and pure-Rust QR encoder"
+license = "MIT"
+publish = false
+
+[lib]
+name = "keymesh_core"
+path = "src/lib.rs"
+
+[dependencies]
+aes-gcm = "=0.10.3"
+argon2 = "=0.5.3"
+zeroize = { version = "=1.8.2", features = ["derive"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.154"
+rand = "=0.8.8"
+base64 = "=0.22.1"
+sha2 = "=0.10.9"
+chrono = { version = "=0.4.44", features = ["serde"] }
+uuid = { version = "=1.21.0", features = ["v4", "serde"] }
+thiserror = "=2.0.18"
