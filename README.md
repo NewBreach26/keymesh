@@ -19,14 +19,36 @@
 
 ---
 
-## 项目文档 / Documentation
+## 高保真 UI 原型预览 / Interactive UI Prototypes (28 Screens)
 
-当前仓库处于产品设计与 UI 规范阶段，所有设计交接文档均位于 `docs/` 目录：
+全套 **桌面端 + 手机端（深色/浅色双主题）** 高保真 HTML 原型与设计规范已就绪：
+
+- **本地一键浏览**：克隆仓库后直接用浏览器打开 [docs/index.html](docs/index.html) 即可在左侧切换全部 **28 个页面**（支持深/浅色一键对照、桌面 `1280×800` 与手机 `390×844` 视口切换）。
+- **在线预览（GitHub Pages）**：在仓库 `Settings → Pages` 中将源设置为 `Branch: main` + `/docs` 目录后，即可通过 `https://newbreach26.github.io/keymesh/` 在线访问完整交互总览页。
+
+### 页面索引
+
+| 模块 | 桌面端（深色 / 浅色） | 手机端（深色 / 浅色） |
+| :--- | :--- | :--- |
+| **链接与账号密码保险库** | [深色](docs/stitch_design_system_implementation/keymesh_d1/code.html) / [浅色](docs/stitch_design_system_implementation/keymesh_light/code.html) | [深色](docs/stitch_design_system_implementation/m1/code.html) / [浅色](docs/stitch_design_system_implementation/light_1/code.html) |
+| **全局快启搜索框 / 记录详情与密码生成** | [深色](docs/stitch_design_system_implementation/quick_launcher/code.html) / [浅色](docs/stitch_design_system_implementation/light_6/code.html) | [深色](docs/stitch_design_system_implementation/m2/code.html) / [浅色](docs/stitch_design_system_implementation/light_4/code.html) |
+| **Tox 加密通讯与文件传输** | [深色](docs/stitch_design_system_implementation/tox/code.html) / [浅色](docs/stitch_design_system_implementation/tox_light_1/code.html) | [深色](docs/stitch_design_system_implementation/tox_m3/code.html) / [浅色](docs/stitch_design_system_implementation/tox_light_2/code.html) |
+| **WebRTC 无服务器语音通话** | [深色](docs/stitch_design_system_implementation/webrtc_d4/code.html) / [浅色](docs/stitch_design_system_implementation/webrtc_light_2/code.html) | [深色](docs/stitch_design_system_implementation/webrtc_m4/code.html) / [浅色](docs/stitch_design_system_implementation/webrtc_light_1/code.html) |
+| **多端设备管理与 P2P 扫码同步** | [深色](docs/stitch_design_system_implementation/p2p_d5/code.html) / [浅色](docs/stitch_design_system_implementation/p2p_light/code.html) | [深色](docs/stitch_design_system_implementation/m5/code.html) / [浅色](docs/stitch_design_system_implementation/light_5/code.html) |
+| **主密码解锁屏** | [深色](docs/stitch_design_system_implementation/d6a/code.html) / [浅色](docs/stitch_design_system_implementation/light_3/code.html) | — |
+| **系统与安全设置** | [深色](docs/stitch_design_system_implementation/d6b/code.html) / [浅色](docs/stitch_design_system_implementation/light_2/code.html) | — |
+| **系统托盘、来电横条与悬浮通话小窗** | [托盘待机与来电横条](docs/stitch_design_system_implementation/_1/code.html) · [托盘右键菜单与悬浮窗](docs/stitch_design_system_implementation/_2/code.html) | — |
+| **设计系统与组件规范看板** | [色彩系统与基础组件](docs/stitch_design_system_implementation/keymesh_d2/code.html) · [按钮与表单组件库](docs/stitch_design_system_implementation/keymesh_d3/code.html) | — |
+
+---
+
+## 项目文档 / Documentation
 
 | 文档 | 说明 |
 | :--- | :--- |
 | [产品需求文档（UI 设计交接版）](docs/产品需求文档_UI设计交接版.md) | 完整产品定位、信息架构、桌面/移动端页面清单、交互细节与极低内存视觉约束 |
 | [DESIGN.md](docs/DESIGN.md) | 原生 Rust (`egui`) 设计系统规范（暗色/浅色配色 Token、字体、圆角、组件规范） |
+| [keymesh_design_system.md](docs/stitch_design_system_implementation/keymesh_design_system.md) | Stitch 扩展设计 Token 规范（完整双主题色板、排版阶梯、动效时长与组件映射） |
 | [STITCH_PROMPTS.md](docs/STITCH_PROMPTS.md) | 面向 Google Stitch 的桌面端（D1~D6）与移动端（M1~M5）高保真 UI 生成提示词包 |
 
 ---
@@ -35,11 +57,13 @@
 
 ```text
 keymesh/
-├── docs/                           # 产品需求、设计系统与 UI 原型提示词
-│   ├── 产品需求文档_UI设计交接版.md
-│   ├── DESIGN.md
-│   └── STITCH_PROMPTS.md
-├── LICENSE                         # GNU General Public License v3.0
+├── docs/
+│   ├── index.html                           # 28 套 UI 原型交互式总览预览页（支持 GitHub Pages）
+│   ├── 产品需求文档_UI设计交接版.md            # 产品需求与全平台交互规范
+│   ├── DESIGN.md                            # 原生 Rust egui 视觉与低内存设计约束
+│   ├── STITCH_PROMPTS.md                    # Stitch 页面生成提示词
+│   └── stitch_design_system_implementation/ # 28 套深浅色高保真 HTML 原型与扩展设计系统
+├── LICENSE                                  # GNU General Public License v3.0
 └── README.md
 ```
 

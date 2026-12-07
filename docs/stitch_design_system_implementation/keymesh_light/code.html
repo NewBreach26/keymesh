@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="zh-CN" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh — 链接与账号密码保险库 (浅色模式)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="h-full min-h-[1024px] bg-light-canvas text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Root 4-column Master-Detail Workstation (Light Mode) -->
+  <div class="min-h-full w-full bg-light-canvas text-light-on-surface flex items-stretch">
+
+    <!-- 1. Far-Left Icon Rail (60px wide, #EEF2F6) -->
+    <nav aria-label="主导航" class="w-[60px] shrink-0 self-stretch bg-light-sidebar border-r border-light-border-subtle flex flex-col items-center justify-between py-panel-padding">
+      <div class="flex flex-col items-center gap-4 w-full">
+        <div class="w-9 h-9 rounded-md bg-light-surface border border-light-border-strong flex items-center justify-center text-primary" title="KeyMesh 隐私工作台">
+          <i data-lucide="shield-check" class="w-5 h-5 stroke-[1.5]"></i>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 w-full pt-2">
+          <!-- 保险库 (Active) -->
+          <button type="button" title="保险库" aria-label="保险库" aria-current="page" class="relative w-full h-11 flex items-center justify-center text-light-on-surface bg-light-surface-active border-l-2 border-l-primary transition-colors duration-state-change">
+            <i data-lucide="key-round" class="w-5 h-5 stroke-[1.5] text-primary"></i>
+          </button>
+
+          <!-- 通讯 -->
+          <button type="button" title="通讯" aria-label="通讯，2 条未读消息" class="relative w-full h-11 flex items-center justify-center text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover transition-colors duration-state-change">
+            <i data-lucide="message-square-lock" class="w-5 h-5 stroke-[1.5]"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1.5 right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <!-- 设备 -->
+          <button type="button" title="设备" aria-label="设备" class="w-full h-11 flex items-center justify-center text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover transition-colors duration-state-change">
+            <i data-lucide="laptop-minimal" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+
+          <!-- 设置 -->
+          <button type="button" title="设置" aria-label="设置" class="w-full h-11 flex items-center justify-center text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <div class="flex flex-col items-center gap-1" title="Tox P2P DHT 已连接">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Tox P2P 在线" class="inline-block w-2.5 h-2.5 rounded-full bg-secondary"></span>
+          <span class="font-mono text-mono-sm text-light-on-surface-secondary" data-design-text-token="mono-sm">P2P</span>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="立即锁定" aria-label="锁定保险库" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface hover:bg-light-surface-hover text-light-on-surface-secondary hover:text-light-on-surface border border-light-border-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="lock" class="w-4 h-4 stroke-[1.5]"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 2. Category Sidebar (180px wide, #EEF2F6) -->
+    <aside aria-label="保险库分类与标签" class="w-[180px] shrink-0 self-stretch bg-light-sidebar border-r border-light-border-subtle p-card-padding flex flex-col gap-6">
+      <section class="flex flex-col gap-1.5">
+        <h2 class="px-2 font-label text-label-sm text-light-on-surface-secondary" data-design-text-token="label-sm">快速筛选</h2>
+        <div class="flex flex-col gap-1">
+          <button type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm bg-light-surface border border-light-border-subtle text-light-on-surface font-label text-label-lg">
+            <span class="flex items-center gap-2">
+              <i data-lucide="layers" class="w-3.5 h-3.5 stroke-[1.5] text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">全部记录</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-secondary tabular-nums" data-design-text-token="mono-sm">48</span>
+          </button>
+
+          <button type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-label text-label-lg">
+            <span class="flex items-center gap-2">
+              <i data-lucide="star" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">置顶收藏</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-secondary tabular-nums" data-design-text-token="mono-sm">6</span>
+          </button>
+
+          <button type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-label text-label-lg">
+            <span class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">最近打开</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-1.5">
+        <h2 class="px-2 font-label text-label-sm text-light-on-surface-secondary" data-design-text-token="label-sm">标签分组</h2>
+        <div class="flex flex-col gap-1">
+          <button type="button" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-body text-body-md">
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+            <span data-design-text-token="body-md">云服务器</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-body text-body-md">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+            <span data-design-text-token="body-md">开发平台</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-body text-body-md">
+            <span class="w-2 h-2 rounded-full bg-warning shrink-0"></span>
+            <span data-design-text-token="body-md">财务银行</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-body text-body-md">
+            <span class="w-2 h-2 rounded-full bg-danger shrink-0"></span>
+            <span data-design-text-token="body-md">内网系统</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-sm text-light-on-surface-secondary hover:text-light-on-surface hover:bg-light-surface-hover font-body text-body-md">
+            <span class="w-2 h-2 rounded-full bg-light-on-surface-secondary shrink-0"></span>
+            <span data-design-text-token="body-md">个人常用</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 3. Vault List Column (360px wide, #F6F8FA) -->
+    <section aria-label="凭证记录列表" class="w-[360px] shrink-0 self-stretch bg-light-canvas border-r border-light-border-subtle flex flex-col">
+      <header class="p-card-padding border-b border-light-border-subtle flex items-center gap-compact-gap">
+        <label class="relative flex-1 flex items-center">
+          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">搜索保险库记录</span>
+          <span aria-hidden="true" class="absolute left-2.5 text-light-on-surface-secondary pointer-events-none flex items-center">
+            <i data-lucide="search" class="w-4 h-4 stroke-[1.5]"></i>
+          </span>
+          <input type="search" placeholder="搜索名称、链接、账号、标签..." class="w-full pl-8 pr-14 py-1.5 rounded-sm bg-light-input border border-light-border-subtle text-light-on-surface placeholder:text-light-on-surface-secondary font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="absolute right-2 px-1.5 py-0.5 rounded-xs bg-light-surface-hover border border-light-border-strong font-mono text-mono-sm text-light-on-surface-secondary pointer-events-none" data-design-text-token="mono-sm">Ctrl+K</span>
+        </label>
+
+        <button type="button" class="shrink-0 inline-flex items-center justify-center gap-1 px-card-padding py-1.5 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">新建</span>
+        </button>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-compact-gap flex flex-col gap-1">
+        <!-- Row 1 (SELECTED) -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md bg-light-surface border border-light-border-strong border-l-2 border-l-primary cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-secondary text-on-secondary flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">阿</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">生产环境阿里云控制台</span>
+                <i data-lucide="star" class="w-3.5 h-3.5 text-warning fill-warning shrink-0" aria-hidden="true"></i>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">ecs.console.aliyun.com · ops_admin</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0 text-light-on-surface-secondary">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+            <i data-lucide="user" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+            <i data-lucide="key-round" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">G</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">GitHub 主账号</span>
+                <i data-lucide="star" class="w-3.5 h-3.5 text-warning fill-warning shrink-0" aria-hidden="true"></i>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">github.com · dev_lin</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-warning text-on-warning flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">L</span>
+            <div class="min-w-0">
+              <span class="font-label text-label-lg text-light-on-surface truncate block" data-design-text-token="label-lg">公司内部 GitLab</span>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">git.internal.corp · lin.wei</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-warning text-on-warning flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">C</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Cloudflare DNS 管理</span>
+                <i data-lucide="star" class="w-3.5 h-3.5 text-warning fill-warning shrink-0" aria-hidden="true"></i>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">dash.cloudflare.com · admin@domain.io</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-light-surface-active border border-light-border-strong text-light-on-surface flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">家</span>
+            <div class="min-w-0">
+              <span class="font-label text-label-lg text-light-on-surface truncate block" data-design-text-token="label-lg">家庭 NAS 管理后台</span>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">192.168.1.100:5000 · home_root</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 6 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-secondary text-on-secondary flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">O</span>
+            <div class="min-w-0">
+              <span class="font-label text-label-lg text-light-on-surface truncate block" data-design-text-token="label-lg">OpenAI API 控制台</span>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">platform.openai.com · billing@studio.dev</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 7 -->
+        <div role="button" tabindex="0" class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md hover:bg-light-surface-hover cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">数</span>
+            <div class="min-w-0">
+              <span class="font-label text-label-lg text-light-on-surface truncate block" data-design-text-token="label-lg">测试环境数据库面板</span>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary truncate" data-design-text-token="mono-sm">db-staging.internal:8080 · readonly_qa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Right Detail Panel (flex-1, #FFFFFF) -->
+    <main aria-label="凭证详情" class="flex-1 min-w-0 self-stretch bg-light-surface p-section-gap flex flex-col justify-between">
+      <div class="flex flex-col gap-5 max-w-2xl">
+        <header class="flex items-center justify-between gap-4 pb-4 border-b border-light-border-subtle">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-md bg-secondary text-on-secondary flex items-center justify-center font-title text-page-title shrink-0" data-design-text-token="page-title">阿</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <h1 class="font-title text-page-title text-light-on-surface truncate" data-design-text-token="page-title">生产环境阿里云控制台</h1>
+              <i data-lucide="star" class="w-4 h-4 text-warning fill-warning shrink-0" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-compact-gap shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 px-card-padding py-1.5 rounded-sm bg-light-surface-hover hover:bg-light-surface-active text-light-on-surface border border-light-border-strong font-label text-label-sm" data-design-text-token="label-sm">
+              <i data-lucide="send" class="w-3.5 h-3.5 stroke-[1.5] text-secondary" aria-hidden="true"></i>
+              通过 Tox 分享
+            </button>
+            <button type="button" class="inline-flex items-center px-card-padding py-1.5 rounded-sm bg-light-surface-hover hover:bg-light-surface-active text-light-on-surface border border-light-border-strong font-label text-label-sm" data-design-text-token="label-sm">编辑</button>
+            <button type="button" class="inline-flex items-center px-card-padding py-1.5 rounded-sm bg-danger hover:bg-danger/90 text-on-danger font-label text-label-sm" data-design-text-token="label-sm">删除</button>
+          </div>
+        </header>
+
+        <div class="flex items-center justify-between gap-4 p-card-padding rounded-md bg-light-canvas border border-light-border-subtle">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="globe" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5] shrink-0" aria-hidden="true"></i>
+            <code class="font-mono text-mono-code text-light-on-surface truncate" data-design-text-token="mono-code">https://ecs.console.aliyun.com</code>
+          </div>
+          <button type="button" class="shrink-0 inline-flex items-center gap-1.5 px-panel-padding py-1.5 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">一键打开链接</span>
+          </button>
+        </div>
+
+        <article class="rounded-md bg-light-canvas border border-light-border-subtle divide-y divide-light-border-subtle">
+          <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-6 min-w-0">
+              <span class="w-16 shrink-0 font-label text-label-sm text-light-on-surface-secondary" data-design-text-token="label-sm">账号</span>
+              <code class="font-mono text-mono-code text-light-on-surface truncate" data-design-text-token="mono-code">ops_admin</code>
+            </div>
+            <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface hover:bg-light-surface-hover border border-light-border-strong text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">复制</button>
+          </div>
+
+          <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-6 min-w-0">
+              <span class="w-16 shrink-0 font-label text-label-sm text-light-on-surface-secondary" data-design-text-token="label-sm">密码</span>
+              <code class="font-mono text-mono-code text-light-on-surface tracking-wider" data-design-text-token="mono-code">••••••••••••••••</code>
+            </div>
+            <div class="flex items-center gap-compact-gap shrink-0">
+              <button type="button" aria-label="显示密码" class="w-7 h-7 rounded-sm bg-light-surface hover:bg-light-surface-hover border border-light-border-strong text-light-on-surface-secondary flex items-center justify-center">
+                <i data-lucide="eye" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+              </button>
+              <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface hover:bg-light-surface-hover border border-light-border-strong text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">复制</button>
+            </div>
+          </div>
+
+          <div class="px-panel-padding py-3 flex items-center gap-6">
+            <span class="w-16 shrink-0 font-label text-label-sm text-light-on-surface-secondary" data-design-text-token="label-sm">标签</span>
+            <div class="flex flex-wrap items-center gap-compact-gap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-border-strong text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                云服务器
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-border-strong text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                生产环境
+              </span>
+            </div>
+          </div>
+
+          <div class="px-panel-padding py-3 flex items-start gap-6">
+            <span class="w-16 shrink-0 font-label text-label-sm text-light-on-surface-secondary pt-0.5" data-design-text-token="label-sm">扩展字段</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-sm bg-light-surface border border-light-border-subtle font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">SSH 端口: 22022</span>
+              <span class="px-2.5 py-1 rounded-sm bg-light-surface border border-light-border-subtle font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">区域: cn-hangzhou</span>
+            </div>
+          </div>
+
+          <div class="px-panel-padding py-3 flex items-start gap-6">
+            <span class="w-16 shrink-0 font-label text-label-sm text-light-on-surface-secondary pt-0.5" data-design-text-token="label-sm">备注</span>
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">仅限办公网 VPN 访问，每月轮换一次密码。</p>
+          </div>
+        </article>
+      </div>
+
+      <footer class="pt-4 border-t border-light-border-subtle flex items-center justify-between">
+        <div class="flex items-center gap-2 text-secondary">
+          <i data-lucide="shield" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+          <span class="font-caption text-caption text-light-on-surface-secondary" data-design-text-token="caption">本地 AES-256-GCM 加密 · 更新于 10 分钟前</span>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <!-- Bottom-Right Floating Clipboard Security Toast -->
+  <div role="status" class="fixed bottom-5 right-5 z-20 flex items-center gap-3 px-panel-padding py-2.5 rounded-full bg-light-surface border border-light-border-strong shadow-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-secondary stroke-[1.5] shrink-0" aria-hidden="true"></i>
+    <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">已复制密码 · 18s 后自动清空剪贴板</span>
+    <button type="button" class="font-label text-label-sm text-light-on-surface underline underline-offset-2" data-design-text-token="label-sm">立即清空</button>
+  </div>
+
+
+
+</body></html>

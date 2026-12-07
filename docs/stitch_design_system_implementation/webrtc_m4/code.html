@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh 手机端 — WebRTC 加密语音通话</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-dark-canvas text-dark-on-surface p-panel-padding flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Bar -->
+    <header class="pt-2 flex items-center justify-between gap-2">
+      <button type="button" aria-label="最小化通话" class="w-9 h-9 rounded-full bg-dark-surface border border-dark-border-subtle text-dark-on-surface flex items-center justify-center">
+        <i data-lucide="chevron-down" class="w-5 h-5 stroke-[1.5]"></i>
+      </button>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface border border-secondary/40 text-secondary font-label text-label-sm" data-design-text-token="label-sm">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+        E2E · WebRTC P2P 直连
+      </span>
+      <div class="w-9"></div>
+    </header>
+
+    <!-- 2. Upper-Middle Focal Area -->
+    <main aria-label="语音通话状态" class="flex flex-col items-center gap-4 my-auto py-8">
+      <div class="p-2.5 rounded-full border border-secondary/30">
+        <div class="w-24 h-24 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-display text-display-lg" data-design-text-token="display-lg">陈</div>
+      </div>
+
+      <h1 class="font-display text-display-lg text-dark-on-surface" data-design-text-token="display-lg">陈明 (运维)</h1>
+
+      <div class="flex items-center gap-3">
+        <code class="font-mono text-page-title text-dark-on-surface tabular-nums" data-design-text-token="page-title">00:08:24</code>
+        <div aria-label="语音音量" class="flex items-end gap-1 h-4">
+          <span class="w-1 h-2 rounded-full bg-secondary"></span>
+          <span class="w-1 h-3.5 rounded-full bg-secondary"></span>
+          <span class="w-1 h-4 rounded-full bg-secondary"></span>
+          <span class="w-1 h-2.5 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1.5 rounded-full bg-dark-border-strong"></span>
+        </div>
+      </div>
+
+      <span class="font-caption text-caption text-dark-on-surface-secondary" data-design-text-token="caption">Tox 信令已加密 · 延迟 24ms</span>
+    </main>
+
+    <!-- 3. Lower Control Grid -->
+    <footer class="pb-6 flex flex-col items-center gap-6">
+      <div class="w-full grid grid-cols-3 gap-4 px-4">
+        <div class="flex flex-col items-center gap-1.5">
+          <button type="button" aria-label="静音" class="w-14 h-14 rounded-full bg-dark-surface border border-dark-border-subtle text-dark-on-surface flex items-center justify-center">
+            <i data-lucide="mic" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+          <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">静音</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <button type="button" aria-label="扬声器" class="w-14 h-14 rounded-full bg-dark-surface border border-dark-border-subtle text-dark-on-surface flex items-center justify-center">
+            <i data-lucide="volume-2" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+          <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">扬声器</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <button type="button" aria-label="切回聊天" class="w-14 h-14 rounded-full bg-dark-surface border border-dark-border-subtle text-dark-on-surface flex items-center justify-center">
+            <i data-lucide="message-square" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+          <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">切回聊天</span>
+        </div>
+      </div>
+
+      <button type="button" aria-label="挂断通话" class="w-16 h-16 rounded-full bg-danger hover:bg-danger/90 text-on-danger flex items-center justify-center">
+        <i data-lucide="phone-off" class="w-6 h-6 stroke-[1.5]"></i>
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

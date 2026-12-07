@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh 按钮与表单组件库</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-dark-canvas text-dark-on-surface p-section-gap" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-6xl mx-auto flex flex-col gap-7">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-4 pb-5 border-b border-dark-border-subtle">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-dark-surface border border-dark-border-strong flex items-center justify-center text-primary shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5 stroke-[1.5]"></i>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-title text-page-title text-dark-on-surface" data-design-text-token="page-title">KeyMesh 按钮与表单组件库</h1>
+            <p class="font-body text-body-md text-dark-on-surface-secondary" data-design-text-token="body-md">桌面端与移动端共用的原生高频交互控件 · 覆盖全部操作状态与表单校验</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-dark-surface border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">D3 · Button &amp; Form Kit</span>
+      </header>
+
+      <!-- Section 1: Button System -->
+      <section aria-label="按钮系统" class="rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-5">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">一、按钮与快捷触发器 (Buttons &amp; Quick Triggers)</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">6px 圆角 · 100ms 状态响应</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-5">
+          <!-- Primary & Semantic Buttons -->
+          <div class="col-span-7 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-panel-padding py-2 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="plus" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">新建记录</span>
+              </button>
+
+              <!-- Primary Disabled -->
+              <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center gap-1.5 px-panel-padding py-2 rounded-sm bg-dark-surface-active text-dark-on-surface-secondary border border-dark-border-subtle font-label text-label-lg cursor-not-allowed">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">正在同步...</span>
+              </button>
+
+              <!-- Secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-card-padding py-2 rounded-sm bg-dark-surface-hover hover:bg-dark-surface-active text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="send" class="w-3.5 h-3.5 stroke-[1.5] text-secondary" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">通过 Tox 分享</span>
+              </button>
+
+              <!-- Security -->
+              <button data-component-id="button-with-icon-security" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-card-padding py-2 rounded-sm bg-secondary hover:bg-secondary/90 text-on-secondary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <i data-lucide="phone" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">接听通话</span>
+              </button>
+
+              <!-- Destructive -->
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center gap-1.5 px-card-padding py-2 rounded-sm bg-danger hover:bg-danger/90 text-on-danger font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+                <i data-lucide="trash-2" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">删除记录</span>
+              </button>
+            </div>
+
+            <!-- Quick Launcher Inline Pills -->
+            <div class="p-card-padding rounded-sm bg-dark-input border border-dark-border-subtle flex items-center justify-between gap-4">
+              <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">快启搜索框行内按钮</span>
+              <div class="flex items-center gap-2">
+                <button type="button" class="px-2.5 py-1 rounded-xs bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm" data-design-text-token="label-sm">打开 ↵</button>
+                <button type="button" class="px-2.5 py-1 rounded-xs bg-dark-surface-hover hover:bg-dark-surface-active border border-dark-border-strong text-dark-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">账号 Ctrl+U</button>
+                <button type="button" class="px-2.5 py-1 rounded-xs bg-dark-surface-hover hover:bg-dark-surface-active border border-dark-border-strong text-dark-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">密码 Ctrl+C</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon & Voice Call Circular Controls -->
+          <div class="col-span-5 rounded-sm bg-dark-canvas border border-dark-border-subtle p-card-padding flex flex-col justify-between gap-3">
+            <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">紧凑图标钮 &amp; WebRTC 通话圆钮</span>
+            <div class="flex items-center gap-2.5">
+              <button type="button" title="打开链接" aria-label="打开链接" class="w-8 h-8 rounded-sm bg-dark-surface hover:bg-dark-surface-hover border border-dark-border-subtle text-dark-on-surface-secondary hover:text-dark-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="external-link" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+              <button type="button" title="复制账号" aria-label="复制账号" class="w-8 h-8 rounded-sm bg-dark-surface hover:bg-dark-surface-hover border border-dark-border-subtle text-dark-on-surface-secondary hover:text-dark-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="user" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+              <button type="button" title="复制密码" aria-label="复制密码" class="w-8 h-8 rounded-sm bg-dark-surface hover:bg-dark-surface-hover border border-dark-border-subtle text-dark-on-surface-secondary hover:text-dark-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="key-round" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+              <div class="w-px h-6 bg-dark-border-subtle mx-1"></div>
+              <button type="button" title="静音" aria-label="静音" class="w-10 h-10 rounded-full bg-dark-surface hover:bg-dark-surface-hover border border-dark-border-strong text-dark-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="mic-off" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+              <button type="button" title="挂断通话" aria-label="挂断通话" class="w-10 h-10 rounded-full bg-danger hover:bg-danger/90 text-on-danger flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+                <i data-lucide="phone-off" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Form & Input Controls -->
+      <section aria-label="表单与输入控件" class="grid grid-cols-12 gap-5">
+        <!-- Text, Password, Search, Error -->
+        <div class="col-span-7 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-4">
+          <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">二、表单与密码输入 (Inputs &amp; Validation)</h2>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Standard URL Input -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">目标网址</span>
+              <input type="url" value="https://ecs.console.aliyun.com" class="w-full px-card-padding py-2 rounded-sm bg-dark-input border border-dark-border-subtle text-dark-on-surface font-mono text-mono-code focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+
+            <!-- Error State Input -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">主密码校验（错误态）</span>
+              <input type="password" value="••••••••" aria-invalid="true" class="w-full px-card-padding py-2 rounded-sm bg-dark-input border border-danger text-dark-on-surface font-mono text-mono-code focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+              <span role="alert" class="font-caption text-caption text-danger" data-design-text-token="caption">主密码校验失败，请检查输入法大小写</span>
+            </label>
+          </div>
+
+          <!-- Password Generator Row -->
+          <div class="p-card-padding rounded-sm bg-dark-canvas border border-dark-border-subtle flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">随机密码生成器</span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                强度：极强 (16 位)
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <code class="flex-1 px-card-padding py-2 rounded-sm bg-dark-input border border-dark-border-strong font-mono text-mono-code text-dark-on-surface tracking-wide" data-design-text-token="mono-code">K9#mP2!vX8@qL4zR</code>
+              <button type="button" aria-label="重新生成密码" class="w-9 h-9 rounded-sm bg-dark-surface hover:bg-dark-surface-hover border border-dark-border-subtle text-dark-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+              <button type="button" class="px-card-padding py-2 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm" data-design-text-token="label-sm">使用此密码</button>
+            </div>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" checked class="rounded-xs bg-dark-input border-dark-border-strong text-primary focus:ring-primary">
+                  <span class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">A-Z</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" checked class="rounded-xs bg-dark-input border-dark-border-strong text-primary focus:ring-primary">
+                  <span class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">a-z</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" checked class="rounded-xs bg-dark-input border-dark-border-strong text-primary focus:ring-primary">
+                  <span class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">0-9</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" checked class="rounded-xs bg-dark-input border-dark-border-strong text-primary focus:ring-primary">
+                  <span class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">!@#</span>
+                </label>
+              </div>
+              <input type="range" min="8" max="32" value="16" aria-label="密码长度" class="w-36 accent-primary">
+            </div>
+          </div>
+        </div>
+
+        <!-- Selectors, Toggles, Segmented Control -->
+        <div class="col-span-5 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">三、开关、分段与选择器 (Controls)</h2>
+
+            <!-- Toggle Switches -->
+            <div class="divide-y divide-dark-border-subtle rounded-sm bg-dark-canvas border border-dark-border-subtle">
+              <div class="px-card-padding py-2.5 flex items-center justify-between gap-3">
+                <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">系统锁屏时立即锁定</span>
+                <button type="button" role="switch" aria-checked="true" aria-label="系统锁屏时立即锁定" class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-4 h-4 rounded-full bg-dark-on-surface"></span>
+                </button>
+              </div>
+              <div class="px-card-padding py-2.5 flex items-center justify-between gap-3">
+                <span class="font-body text-body-md text-dark-on-surface-secondary" data-design-text-token="body-md">纯本地零外联离线模式</span>
+                <button type="button" role="switch" aria-checked="false" aria-label="纯本地零外联离线模式" class="w-10 h-5 rounded-full bg-dark-surface-active border border-dark-border-strong p-0.5 flex items-center justify-start transition-colors duration-state-change">
+                  <span class="w-4 h-4 rounded-full bg-dark-on-surface-secondary"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Segmented Control -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">外观主题分段控制</span>
+              <div class="grid grid-cols-3 p-1 rounded-sm bg-dark-input border border-dark-border-subtle gap-1">
+                <button type="button" class="py-1.5 rounded-xs bg-dark-surface-active text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">深色</button>
+                <button type="button" class="py-1.5 rounded-xs text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">浅色</button>
+                <button type="button" class="py-1.5 rounded-xs text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">跟随系统</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown & Hotkey Recorder -->
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">自动锁定超时</span>
+              <select class="w-full px-card-padding py-1.5 rounded-sm bg-dark-input border border-dark-border-subtle text-dark-on-surface font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option>15 分钟无操作</option>
+                <option>5 分钟无操作</option>
+                <option>从不自动锁定</option>
+              </select>
+            </label>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">全局快启快捷键</span>
+              <div class="px-card-padding py-1.5 rounded-sm bg-dark-input border border-dark-border-strong flex items-center justify-between">
+                <code class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">Alt + Space</code>
+                <i data-lucide="keyboard" class="w-3.5 h-3.5 text-dark-on-surface-secondary stroke-[1.5]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyMesh — UI 设计原型总览 (28 Screens)</title>
+  <style>
+    :root {
+      --bg-canvas: #0D1117;
+      --bg-sidebar: #11161E;
+      --bg-surface: #161C26;
+      --bg-hover: #1E2633;
+      --bg-active: #232D3D;
+      --bg-input: #0F141C;
+      --border-subtle: #242D3B;
+      --border-strong: #344155;
+      --text-primary: #EDF2F7;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --security: #10B981;
+      --warning: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      min-width: 260px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1D4ED8, #10B981);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .count-pill {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      color: var(--security);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filters {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent);
+      color: #93C5FD;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 8px 6px;
+    }
+
+    .screen-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.1s ease;
+    }
+
+    .screen-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .screen-item.active {
+      background: var(--bg-active);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .screen-name {
+      font-size: 12px;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badges {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    .tag.light {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+    }
+
+    .tag.dark {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: #CBD5E1;
+    }
+
+    /* Main workspace */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg-canvas);
+    }
+
+    .topbar {
+      height: 52px;
+      padding: 0 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .current-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .current-path {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .btn:hover { background: var(--bg-active); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.active { border-color: var(--accent); color: #93C5FD; background: rgba(59, 130, 246, 0.15); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .stage.full-mode {
+      padding: 0;
+    }
+
+    .frame-shell {
+      background: #000;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: width 0.18s ease, height 0.18s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .frame-shell.mode-full {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .frame-shell.mode-desktop {
+      width: 1280px;
+      max-width: 100%;
+      height: 800px;
+      max-height: 100%;
+    }
+
+    .frame-shell.mode-mobile {
+      width: 390px;
+      height: 844px;
+      max-height: 100%;
+      border-radius: 24px;
+      border: 6px solid #1E2633;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0D1117;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 220px; min-width: 200px; }
+      .current-path { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="logo">KM</div>
+          <div>
+            <div class="brand-title">KeyMesh UI 原型</div>
+            <div class="brand-sub">Rust egui · 深浅双主题</div>
+          </div>
+        </div>
+        <span class="count-pill" id="countPill">28 页</span>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索页面（如 保险库 / Tox / 语音 / M1）..." />
+        <div class="chip-row" id="categoryFilters">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="desktop">桌面端</button>
+          <button class="chip" data-cat="mobile">手机端</button>
+          <button class="chip" data-cat="system">设计规范</button>
+        </div>
+        <div class="chip-row" id="themeFilters">
+          <button class="chip active" data-theme="all">双主题</button>
+          <button class="chip" data-theme="dark">仅深色</button>
+          <button class="chip" data-theme="light">仅浅色</button>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="current-title" id="currentTitle">KeyMesh</span>
+          <span class="current-path" id="currentPath"></span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="togglePairBtn" title="切换到对应的深色/浅色版本">切换浅色</button>
+          <button class="btn" id="modeFullBtn">自适应</button>
+          <button class="btn" id="modeDesktopBtn">1280×800</button>
+          <button class="btn" id="modeMobileBtn">390×844</button>
+          <a class="btn primary" id="openRawLink" href="#" target="_blank" rel="noopener">新标签页打开 ↗</a>
+        </div>
+      </header>
+
+      <section class="stage" id="stage">
+        <div class="frame-shell mode-full" id="frameShell">
+          <iframe id="previewFrame" title="KeyMesh UI Preview"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCREENS = [
+      // Desktop Core (Dark + Light)
+      { id: 'keymesh_d1', title: 'D1 · 链接与账号密码保险库', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'keymesh_light' },
+      { id: 'keymesh_light', title: 'D1 · 链接与账号密码保险库', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'keymesh_d1' },
+      { id: 'quick_launcher', title: 'D2 · 全局悬浮快启搜索框', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'light_6' },
+      { id: 'light_6', title: 'D2 · 全局悬浮快启搜索框', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'quick_launcher' },
+      { id: 'tox', title: 'D3 · Tox 加密通讯与文件传输', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'tox_light_1' },
+      { id: 'tox_light_1', title: 'D3 · Tox 加密通讯与文件传输', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'tox' },
+      { id: 'webrtc_d4', title: 'D4 · WebRTC 无服务器语音通话', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'webrtc_light_2' },
+      { id: 'webrtc_light_2', title: 'D4 · WebRTC 无服务器语音通话', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'webrtc_d4' },
+      { id: 'p2p_d5', title: 'D5 · 多端设备与 P2P 扫码同步', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'p2p_light' },
+      { id: 'p2p_light', title: 'D5 · 多端设备与 P2P 扫码同步', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'p2p_d5' },
+      { id: 'd6a', title: 'D6a · 主密码解锁屏', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'light_3' },
+      { id: 'light_3', title: 'D6a · 主密码解锁屏', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'd6a' },
+      { id: 'd6b', title: 'D6b · 系统与安全设置', cat: 'desktop', group: '桌面端核心页面', theme: 'dark', pair: 'light_2' },
+      { id: 'light_2', title: 'D6b · 系统与安全设置', cat: 'desktop', group: '桌面端核心页面', theme: 'light', pair: 'd6b' },
+
+      // Desktop Tray & Overlays
+      { id: '_1', title: '托盘待机与右下角来电横条', cat: 'desktop', group: '桌面托盘与悬浮小窗', theme: 'dark', pair: null },
+      { id: '_2', title: '托盘右键菜单与极简悬浮通话窗', cat: 'desktop', group: '桌面托盘与悬浮小窗', theme: 'dark', pair: null },
+
+      // Mobile Core (Dark + Light)
+      { id: 'm1', title: 'M1 · 手机端保险库首页', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'dark', pair: 'light_1' },
+      { id: 'light_1', title: 'M1 · 手机端保险库首页', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'light', pair: 'm1' },
+      { id: 'm2', title: 'M2 · 记录详情与密码生成器', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'dark', pair: 'light_4' },
+      { id: 'light_4', title: 'M2 · 记录详情与密码生成器', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'light', pair: 'm2' },
+      { id: 'tox_m3', title: 'M3 · Tox 加密聊天', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'dark', pair: 'tox_light_2' },
+      { id: 'tox_light_2', title: 'M3 · Tox 加密聊天', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'light', pair: 'tox_m3' },
+      { id: 'webrtc_m4', title: 'M4 · WebRTC 加密语音通话', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'dark', pair: 'webrtc_light_1' },
+      { id: 'webrtc_light_1', title: 'M4 · WebRTC 加密语音通话', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'light', pair: 'webrtc_m4' },
+      { id: 'm5', title: 'M5 · 扫码配对设备', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'dark', pair: 'light_5' },
+      { id: 'light_5', title: 'M5 · 扫码配对设备', cat: 'mobile', group: '手机端页面 (390×844)', theme: 'light', pair: 'm5' },
+
+      // Design System Boards
+      { id: 'keymesh_d2', title: '色彩系统与基础组件', cat: 'system', group: '设计系统与组件规范', theme: 'dark', pair: null },
+      { id: 'keymesh_d3', title: '按钮与表单组件库', cat: 'system', group: '设计系统与组件规范', theme: 'dark', pair: null }
+    ];
+
+    const state = {
+      cat: 'all',
+      theme: 'all',
+      query: '',
+      currentId: 'keymesh_d1',
+      viewport: 'auto' // 'full' | 'desktop' | 'mobile' | 'auto'
+    };
+
+    const navList = document.getElementById('navList');
+    const previewFrame = document.getElementById('previewFrame');
+    const frameShell = document.getElementById('frameShell');
+    const stage = document.getElementById('stage');
+    const currentTitle = document.getElementById('currentTitle');
+    const currentPath = document.getElementById('currentPath');
+    const openRawLink = document.getElementById('openRawLink');
+    const togglePairBtn = document.getElementById('togglePairBtn');
+    const countPill = document.getElementById('countPill');
+
+    const modeButtons = {
+      full: document.getElementById('modeFullBtn'),
+      desktop: document.getElementById('modeDesktopBtn'),
+      mobile: document.getElementById('modeMobileBtn')
+    };
+
+    function getScreenPath(id) {
+      return `stitch_design_system_implementation/${id}/code.html`;
+    }
+
+    function applyViewportMode(mode) {
+      frameShell.className = `frame-shell mode-${mode}`;
+      stage.classList.toggle('full-mode', mode === 'full');
+      Object.entries(modeButtons).forEach(([k, btn]) => {
+        btn.classList.toggle('active', k === mode);
+      });
+    }
+
+    function selectScreen(id, keepManualViewport = false) {
+      const screen = SCREENS.find(s => s.id === id) || SCREENS[0];
+      state.currentId = screen.id;
+      const relPath = getScreenPath(screen.id);
+
+      previewFrame.src = relPath;
+      currentTitle.textContent = `${screen.title}（${screen.theme === 'dark' ? '深色' : '浅色'}）`;
+      currentPath.textContent = relPath;
+      openRawLink.href = relPath;
+
+      if (screen.pair) {
+        togglePairBtn.disabled = false;
+        togglePairBtn.textContent = screen.theme === 'dark' ? '切换浅色版' : '切换深色版';
+      } else {
+        togglePairBtn.disabled = true;
+        togglePairBtn.textContent = '仅深色版';
+      }
+
+      if (!keepManualViewport || state.viewport === 'auto') {
+        applyViewportMode(screen.cat === 'mobile' ? 'mobile' : 'full');
+      }
+
+      if (location.hash !== `#${screen.id}`) {
+        history.replaceState(null, '', `#${screen.id}`);
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = SCREENS.filter(s => {
+        if (state.cat !== 'all' && s.cat !== state.cat) return false;
+        if (state.theme !== 'all' && s.theme !== state.theme) return false;
+        if (q && !`${s.title} ${s.id} ${s.group}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      countPill.textContent = `${filtered.length} / ${SCREENS.length} 页`;
+      navList.innerHTML = '';
+
+      const groups = new Map();
+      filtered.forEach(s => {
+        if (!groups.has(s.group)) groups.set(s.group, []);
+        groups.get(s.group).push(s);
+      });
+
+      groups.forEach((items, groupName) => {
+        const label = document.createElement('div');
+        label.className = 'group-label';
+        label.textContent = groupName;
+        navList.appendChild(label);
+
+        items.forEach(s => {
+          const btn = document.createElement('button');
+          btn.className = `screen-item${s.id === state.currentId ? ' active' : ''}`;
+          btn.innerHTML = `
+            <span class="screen-name" title="${s.title}">${s.title}</span>
+            <span class="badges">
+              <span class="tag ${s.theme}">${s.theme === 'dark' ? '深' : '浅'}</span>
+            </span>
+          `;
+          btn.onclick = () => {
+            state.viewport = 'auto';
+            selectScreen(s.id);
+          };
+          navList.appendChild(btn);
+        });
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll('#categoryFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilters .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.cat = btn.dataset.cat;
+        renderList();
+      });
+    });
+
+    document.querySelectorAll('#themeFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#themeFilters .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.theme = btn.dataset.theme;
+        renderList();
+      });
+    });
+
+    togglePairBtn.addEventListener('click', () => {
+      const current = SCREENS.find(s => s.id === state.currentId);
+      if (current && current.pair) {
+        selectScreen(current.pair, true);
+      }
+    });
+
+    modeButtons.full.addEventListener('click', () => { state.viewport = 'full'; applyViewportMode('full'); });
+    modeButtons.desktop.addEventListener('click', () => { state.viewport = 'desktop'; applyViewportMode('desktop'); });
+    modeButtons.mobile.addEventListener('click', () => { state.viewport = 'mobile'; applyViewportMode('mobile'); });
+
+    const initialHash = location.hash.replace('#', '');
+    selectScreen(SCREENS.some(s => s.id === initialHash) ? initialHash : 'keymesh_d1');
+  </script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh 色彩系统与基础组件</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-dark-canvas text-dark-on-surface p-section-gap" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-6xl mx-auto flex flex-col gap-8">
+
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-4 pb-5 border-b border-dark-border-subtle">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-dark-surface border border-dark-border-strong flex items-center justify-center text-primary shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 stroke-[1.5]"></i>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-title text-page-title text-dark-on-surface" data-design-text-token="page-title">KeyMesh 色彩系统与基础组件</h1>
+            <p class="font-body text-body-md text-dark-on-surface-secondary" data-design-text-token="body-md">Rust + egui 原生极低内存暗色工作台视觉规范 · 1px 细边框与色阶层级</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-compact-gap">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">v1.0.0 · Dark Default</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface border border-secondary/40 text-secondary font-label text-label-sm" data-design-text-token="label-sm">
+            <i data-lucide="lock" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+            E2E 原生规范
+          </span>
+        </div>
+      </header>
+
+      <!-- Section 1: Color System -->
+      <section aria-label="色彩系统" class="flex flex-col gap-4">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">一、色彩系统 (Color Semantics)</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">Dark Surfaces · Semantic Accents · Light Variant</span>
+        </div>
+
+        <!-- Dark Surfaces -->
+        <div class="grid grid-cols-6 gap-3">
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-canvas border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Canvas 画布</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#0D1117</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-sidebar border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Sidebar 侧栏</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#11161E</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-surface border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Surface 卡片</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#161C26</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-surface-hover border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Surface Hover</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#1E2633</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-surface-active border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Surface Active</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#232D3D</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-12 rounded-sm bg-dark-input border border-dark-border-strong"></div>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Input 输入框</span>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#0F141C</code>
+          </div>
+        </div>
+
+        <!-- Semantic Accents + Light Theme -->
+        <div class="grid grid-cols-5 gap-3">
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-10 rounded-sm bg-primary flex items-center px-2.5">
+              <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Primary 主操作</span>
+            </div>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#3B82F6 → #2563EB</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-10 rounded-sm bg-secondary flex items-center px-2.5">
+              <span class="font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">Security 安全加密</span>
+            </div>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#10B981 · E2E / DHT</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-10 rounded-sm bg-warning flex items-center px-2.5">
+              <span class="font-label text-label-sm text-on-warning" data-design-text-token="label-sm">Warning 连接与倒计时</span>
+            </div>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#F59E0B · Away / Sync</code>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-10 rounded-sm bg-danger flex items-center px-2.5">
+              <span class="font-label text-label-sm text-on-danger" data-design-text-token="label-sm">Danger 危险销毁</span>
+            </div>
+            <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">#EF4444 · Hangup / Delete</code>
+          </div>
+          <div class="rounded-md bg-light-canvas border border-light-border-subtle p-card-padding flex flex-col gap-2">
+            <div class="h-10 rounded-sm bg-light-surface border border-light-border-subtle flex items-center px-2.5">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Light 浅色变体</span>
+            </div>
+            <code class="font-mono text-mono-sm text-light-on-surface-secondary" data-design-text-token="mono-sm">#F6F8FA / #FFFFFF</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Typography & Shapes -->
+      <section aria-label="排版与圆角" class="grid grid-cols-12 gap-4">
+        <div class="col-span-7 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-3">
+          <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">二、字体层级 (Typography)</h2>
+          <div class="divide-y divide-dark-border-subtle">
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <span class="font-title text-page-title text-dark-on-surface" data-design-text-token="page-title">页面标题 Page Title</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">18px / 600 · Inter</code>
+            </div>
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <span class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">区块标题 Section Title</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">14px / 600 · Inter</code>
+            </div>
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">正文与列表项内容 Body Copy</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">13px / 400 · Inter</code>
+            </div>
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <code class="font-mono text-mono-code text-dark-on-surface" data-design-text-token="mono-code">https://ecs.console.aliyun.com · 00:08:24</code>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">12px / 500 · JetBrains Mono</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-4">
+          <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">三、圆角与边框规范 (Shapes)</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-card-padding rounded-xs bg-dark-input border border-dark-border-strong flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">按键标签 xs</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">4px</code>
+            </div>
+            <div class="p-card-padding rounded-sm bg-dark-input border border-dark-border-strong flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">按钮输入 sm</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">6px</code>
+            </div>
+            <div class="p-card-padding rounded-md bg-dark-input border border-dark-border-strong flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">卡片气泡 md</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">8px</code>
+            </div>
+            <div class="p-card-padding rounded-lg bg-dark-input border border-dark-border-strong flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">悬浮弹窗 lg</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">12px</code>
+            </div>
+          </div>
+          <p class="font-caption text-caption text-dark-on-surface-secondary text-balance" data-design-text-token="caption">严格使用 1px 细边框 (#242D3B / #344155) 与色阶区分层级，禁止毛玻璃模糊与大投影。</p>
+        </div>
+      </section>
+
+      <!-- Section 3: Core UI Components -->
+      <section aria-label="基础组件" class="flex flex-col gap-4">
+        <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">四、基础交互组件 (Core Components)</h2>
+
+        <div class="grid grid-cols-12 gap-4">
+          <!-- Buttons & Badges -->
+          <div class="col-span-6 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-4">
+            <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">按钮与状态徽章</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-card-padding py-1.5 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">一键打开链接</span>
+              </button>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-card-padding py-1.5 rounded-sm bg-dark-surface-hover hover:bg-dark-surface-active text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">通过 Tox 分享</span>
+              </button>
+              <!-- COMPONENT: button-destructive -->
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="px-card-padding py-1.5 rounded-sm bg-danger hover:bg-danger/90 text-on-danger font-label text-label-lg transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">挂断</span>
+              </button>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="复制密码" class="w-8 h-8 rounded-sm bg-dark-input hover:bg-dark-surface-hover border border-dark-border-subtle text-dark-on-surface-secondary hover:text-dark-on-surface flex items-center justify-center">
+                <i data-lucide="key-round" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-dark-border-subtle">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-input border border-secondary/40 text-secondary font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                在线 · Tox DHT
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-input border border-warning/40 text-warning font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+                节点连接中
+              </span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-dark-surface-hover border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">Alt+Space</span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-dark-surface-hover border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">Ctrl+C</span>
+            </div>
+          </div>
+
+          <!-- Inputs & Clipboard Toast -->
+          <div class="col-span-6 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-4">
+            <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">搜索框与剪贴板安全提示</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-dark-on-surface-secondary pointer-events-none flex items-center">
+                <i data-lucide="search" class="w-4 h-4 stroke-[1.5]"></i>
+              </span>
+              <input type="search" value="ali" aria-label="快启搜索示例" class="w-full pl-9 pr-14 py-2 rounded-sm bg-dark-input border border-primary text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="absolute right-2.5 px-1.5 py-0.5 rounded-xs bg-dark-surface-hover border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">ESC</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 px-panel-padding py-2 rounded-full bg-dark-sidebar border border-dark-border-strong">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-secondary stroke-[1.5] shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-dark-on-surface tabular-nums" data-design-text-token="label-sm">已复制密码 · 18s 后自动清空剪贴板</span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-primary underline underline-offset-2" data-design-text-token="label-sm">立即清空</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Specimens -->
+        <div class="grid grid-cols-12 gap-4">
+          <!-- Vault List Row -->
+          <div class="col-span-6 rounded-md bg-dark-surface border border-dark-border-subtle p-panel-padding flex flex-col gap-3">
+            <span class="font-label text-label-sm text-dark-on-surface-secondary" data-design-text-token="label-sm">保险库列表行 (56px 紧凑高密度)</span>
+            <div class="flex items-center justify-between gap-2 px-card-padding py-2 rounded-md bg-dark-surface-active border border-dark-border-subtle border-l-2 border-l-primary">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-sm bg-secondary text-on-secondary flex items-center justify-center font-title text-section-title shrink-0" data-design-text-token="section-title">阿</span>
+                <div class="min-w-0">
+                  <span class="font-label text-label-lg text-dark-on-surface truncate block" data-design-text-token="label-lg">生产环境阿里云控制台</span>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-secondary truncate" data-design-text-token="mono-sm">ecs.console.aliyun.com · ops_admin</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0 text-dark-on-surface-secondary">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+                <i data-lucide="user" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+                <i data-lucide="key-round" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Credential Card -->
+          <div class="col-span-6 rounded-md bg-dark-surface border border-dark-border-strong border-l-2 border-l-secondary p-panel-padding flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-1.5 text-secondary">
+                <i data-lucide="lock" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Tox 加密凭证分享</span>
+              </div>
+              <span class="font-title text-section-title text-dark-on-surface truncate" data-design-text-token="section-title">测试环境数据库面板</span>
+              <code class="font-mono text-mono-sm text-dark-on-surface-secondary truncate" data-design-text-token="mono-sm">db-staging.internal:8080 · readonly_qa</code>
+            </div>
+            <button type="button" class="shrink-0 px-card-padding py-1.5 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm" data-design-text-token="label-sm">存入保险库</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+
+</body></html>

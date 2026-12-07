@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh — 系统与安全设置</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] w-full bg-dark-canvas text-dark-on-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Far-Left Icon Rail (60px wide, #11161E) -->
+    <nav aria-label="主导航" class="w-[60px] shrink-0 min-h-[1024px] bg-dark-sidebar border-r border-dark-border-subtle flex flex-col items-center justify-between py-panel-padding" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-4 w-full">
+        <div class="w-9 h-9 rounded-md bg-dark-surface border border-dark-border-strong flex items-center justify-center text-primary" title="KeyMesh 隐私工作台">
+          <i data-lucide="shield-check" class="w-5 h-5 stroke-[1.5]"></i>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 w-full pt-2">
+          <button type="button" title="保险库" aria-label="保险库" class="w-full h-11 flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover transition-colors duration-state-change">
+            <i data-lucide="key-round" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+
+          <button type="button" title="通讯" aria-label="通讯，2 条未读消息" class="relative w-full h-11 flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover transition-colors duration-state-change">
+            <i data-lucide="message-square-lock" class="w-5 h-5 stroke-[1.5]"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1.5 right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <button type="button" title="设备" aria-label="设备" class="w-full h-11 flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover transition-colors duration-state-change">
+            <i data-lucide="laptop-minimal" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+
+          <!-- 设置 (Active) -->
+          <button type="button" title="设置" aria-label="设置" aria-current="page" class="relative w-full h-11 flex items-center justify-center text-primary bg-dark-surface-active/60 border-l-2 border-l-primary transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5 stroke-[1.5]"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <div class="flex flex-col items-center gap-1" title="Tox P2P DHT 已连接">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Tox P2P 在线" class="inline-block w-2.5 h-2.5 rounded-full bg-secondary"></span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">P2P</span>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="立即锁定" aria-label="锁定保险库" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface hover:bg-dark-surface-hover text-dark-on-surface-secondary hover:text-dark-on-surface border border-dark-border-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="lock" class="w-4 h-4 stroke-[1.5]"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 2. Settings Sub-Navigation Sidebar (200px wide, #11161E) -->
+    <aside aria-label="设置分类" class="w-[200px] shrink-0 min-h-[1024px] bg-dark-sidebar border-r border-dark-border-subtle p-card-padding flex flex-col gap-3" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <h1 class="px-2.5 pt-1 font-title text-page-title text-dark-on-surface" data-design-text-token="page-title">系统设置</h1>
+      <div class="flex flex-col gap-1">
+        <button type="button" class="w-full text-left px-2.5 py-2 rounded-sm bg-dark-surface-active text-dark-on-surface border-l-2 border-l-primary font-label text-label-lg" data-design-text-token="label-lg">安全与隐私</button>
+        <button type="button" class="w-full text-left px-2.5 py-2 rounded-sm text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">快捷与外观</button>
+        <button type="button" class="w-full text-left px-2.5 py-2 rounded-sm text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Tox 网络与语音</button>
+        <button type="button" class="w-full text-left px-2.5 py-2 rounded-sm text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">数据与备份</button>
+        <button type="button" class="w-full text-left px-2.5 py-2 rounded-sm text-dark-on-surface-secondary hover:text-dark-on-surface hover:bg-dark-surface-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">关于与开源协议</button>
+      </div>
+    </aside>
+
+    <!-- 3. Settings Content Area (max-width 680px) -->
+    <main aria-label="设置详情" class="flex-1 min-w-0 min-h-[1024px] bg-dark-canvas p-section-gap overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-[680px] mx-auto flex flex-col gap-6">
+
+        <!-- Card 1: 安全策略 -->
+        <section aria-label="安全策略" class="rounded-md bg-dark-surface border border-dark-border-subtle overflow-hidden">
+          <header class="px-panel-padding py-3 border-b border-dark-border-subtle">
+            <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">安全策略</h2>
+          </header>
+          <div class="divide-y divide-dark-border-subtle">
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">修改主密码</span>
+                <span class="font-caption text-caption text-dark-on-surface-secondary" data-design-text-token="caption">重新加密本地 AES-256-GCM 保险库密钥</span>
+              </div>
+              <button type="button" class="px-card-padding py-1.5 rounded-sm bg-dark-surface-hover hover:bg-dark-surface-active border border-dark-border-strong text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">修改</button>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">自动锁定超时</span>
+              <select aria-label="自动锁定超时" class="px-card-padding py-1.5 rounded-sm bg-dark-input border border-dark-border-subtle text-dark-on-surface font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option>15 分钟无操作</option>
+                <option>5 分钟无操作</option>
+                <option>30 分钟无操作</option>
+              </select>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">系统锁屏时立即锁定</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="系统锁屏时立即锁定" class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end">
+                <span class="w-4 h-4 rounded-full bg-dark-on-surface"></span>
+              </button>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">剪贴板密码自动清空</span>
+              <select aria-label="剪贴板密码自动清空" class="px-card-padding py-1.5 rounded-sm bg-dark-input border border-dark-border-subtle text-dark-on-surface font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option>20 秒后清空</option>
+                <option>10 秒后清空</option>
+                <option>60 秒后清空</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: 快捷与系统 -->
+        <section aria-label="快捷与系统" class="rounded-md bg-dark-surface border border-dark-border-subtle overflow-hidden">
+          <header class="px-panel-padding py-3 border-b border-dark-border-subtle">
+            <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">快捷与系统</h2>
+          </header>
+          <div class="divide-y divide-dark-border-subtle">
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">全局快启呼出快捷键</span>
+              <div class="px-2.5 py-1 rounded-xs bg-dark-input border border-dark-border-strong font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">Alt + Space</div>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">外观主题</span>
+              <div class="grid grid-cols-3 p-1 rounded-sm bg-dark-input border border-dark-border-subtle gap-1 w-56">
+                <button type="button" class="py-1 rounded-xs bg-dark-surface-active text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">深色</button>
+                <button type="button" class="py-1 rounded-xs text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">浅色</button>
+                <button type="button" class="py-1 rounded-xs text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">跟随系统</button>
+              </div>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">关闭窗口时最小化到托盘 (释放界面内存)</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="关闭窗口时最小化到托盘" class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end">
+                <span class="w-4 h-4 rounded-full bg-dark-on-surface"></span>
+              </button>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">开机自启动</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="开机自启动" class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end">
+                <span class="w-4 h-4 rounded-full bg-dark-on-surface"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Tox 与 WebRTC 网络摘要 -->
+        <section aria-label="Tox 与 WebRTC 网络摘要" class="rounded-md bg-dark-surface border border-dark-border-subtle overflow-hidden">
+          <header class="px-panel-padding py-3 border-b border-dark-border-subtle">
+            <h2 class="font-title text-section-title text-dark-on-surface" data-design-text-token="section-title">Tox 与 WebRTC 网络摘要</h2>
+          </header>
+          <div class="divide-y divide-dark-border-subtle">
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface shrink-0" data-design-text-token="label-lg">我的 Tox ID</span>
+              <div class="flex items-center gap-2 min-w-0">
+                <code class="px-2.5 py-1 rounded-sm bg-dark-input border border-dark-border-subtle font-mono text-mono-sm text-dark-on-surface-secondary truncate max-w-56" data-design-text-token="mono-sm">76518406F6A9F2217E8D...9A4C</code>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-hover hover:bg-dark-surface-active border border-dark-border-strong font-label text-label-sm text-dark-on-surface shrink-0" data-design-text-token="label-sm">复制</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-hover hover:bg-dark-surface-active border border-dark-border-strong font-label text-label-sm text-dark-on-surface shrink-0" data-design-text-token="label-sm">显示二维码</button>
+              </div>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">启用 Tox P2P 网络</span>
+                <span class="font-caption text-caption text-dark-on-surface-secondary" data-design-text-token="caption">关闭后进入纯本地零外联离线模式</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="启用 Tox P2P 网络" class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end">
+                <span class="w-4 h-4 rounded-full bg-dark-on-surface"></span>
+              </button>
+            </div>
+
+            <div class="px-panel-padding py-3 flex items-center justify-between gap-4">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">语音输入/输出设备</span>
+              <button type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">
+                高级 STUN / TURN 设置
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+
+</body></html>

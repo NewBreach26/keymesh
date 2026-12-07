@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyMesh — 主密码解锁</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg_canvas': '#0D1117',
+        'bg_sidebar': '#11161E',
+        'bg_surface': '#161C26',
+        'bg_surface_hover': '#1E2633',
+        'bg_surface_active': '#232D3D',
+        'bg_input': '#0F141C',
+        'border_subtle': '#242D3B',
+        'border_strong': '#344155',
+        'text_primary': '#EDF2F7',
+        'text_secondary': '#94A3B8',
+        'text_muted': '#64748B',
+        'accent_primary': '#3B82F6',
+        'accent_primary_hover': '#2563EB',
+        'accent_security': '#10B981',
+        'accent_warning': '#F59E0B',
+        'accent_danger': '#EF4444',
+        'light_bg_canvas': '#F6F8FA',
+        'light_bg_sidebar': '#EEF2F6',
+        'light_bg_surface': '#FFFFFF',
+        'light_bg_surface_hover': '#F1F5F9',
+        'light_border_subtle': '#DCE3EC',
+        'light_text_primary': '#0F172A',
+        'light_text_secondary': '#475569',
+        'light_text_muted': '#94A3B8',
+        'primary': '#3B82F6',
+        'on-primary': '#1E1E1E',
+        'primary-hover': '#2563EB',
+        'secondary': '#10B981',
+        'on-secondary': '#393939',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'outgoing-bubble': '#1D3A6E',
+        'light-canvas': '#F6F8FA',
+        'light-sidebar': '#EEF2F6',
+        'light-surface': '#FFFFFF',
+        'light-surface-hover': '#F1F5F9',
+        'light-surface-active': '#E2E8F0',
+        'light-input': '#FFFFFF',
+        'light-border-subtle': '#DCE3EC',
+        'light-border-strong': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'dark-canvas': '#0D1117',
+        'dark-sidebar': '#11161E',
+        'dark-surface': '#161C26',
+        'dark-surface-hover': '#1E2633',
+        'dark-surface-active': '#232D3D',
+        'dark-input': '#0F141C',
+        'dark-border-subtle': '#242D3B',
+        'dark-border-strong': '#344155',
+        'dark-on-surface': '#EDF2F7',
+        'dark-on-surface-secondary': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'compact_gap': '8px',
+        'card_padding': '12px',
+        'panel_padding': '16px',
+        'nav_rail_width': '60px',
+        'compact-gap': '8px',
+        'card-padding': '12px',
+        'panel-padding': '16px',
+        'section-gap': '24px',
+        'modal-padding': '28px',
+        'nav-rail-width': '60px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'page-title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'section-title': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-code': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-dark-canvas text-dark-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] w-full bg-dark-canvas text-dark-on-surface relative flex items-center justify-center p-section-gap" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Center Lock Card (380px wide, #161C26, 12px radius, 1px #242D3B border, 28px padding) -->
+    <main aria-label="主密码解锁" class="w-[380px] max-w-full rounded-lg bg-dark-surface border border-dark-border-subtle p-modal-padding flex flex-col items-center gap-6">
+
+      <!-- Top Logo + Title + Badge -->
+      <header class="flex flex-col items-center gap-2.5 text-center">
+        <div class="w-12 h-12 rounded-md bg-dark-input border border-dark-border-strong flex items-center justify-center text-primary">
+          <i data-lucide="shield-check" class="w-6 h-6 stroke-[1.5]"></i>
+        </div>
+        <h1 class="font-title text-page-title text-dark-on-surface" data-design-text-token="page-title">KeyMesh</h1>
+        <span class="px-2.5 py-1 rounded-full bg-dark-input border border-dark-border-subtle font-caption text-caption text-dark-on-surface-secondary" data-design-text-token="caption">
+          本地 AES-256-GCM 加密 · 无服务器
+        </span>
+      </header>
+
+      <!-- Main Master Password Form -->
+      <form class="w-full flex flex-col gap-4" onsubmit="return false;">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">主密码</span>
+          <div class="relative flex items-center">
+            <input id="master-password" type="password" value="••••••••••••" placeholder="输入主密码以解锁本地保险库" class="w-full pl-card-padding pr-10 py-2.5 rounded-sm bg-dark-input border border-primary text-dark-on-surface font-mono text-mono-code focus:outline-none focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+            <button id="toggle-master-eye" type="button" aria-label="显示或隐藏主密码" class="absolute right-2.5 w-7 h-7 rounded-sm text-dark-on-surface-secondary hover:text-dark-on-surface flex items-center justify-center">
+              <i data-lucide="eye" class="w-4 h-4 stroke-[1.5]"></i>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" class="w-full py-2.5 rounded-sm bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">解锁保险库 (Enter)</span>
+        </button>
+
+        <p class="font-caption text-caption text-dark-on-surface-secondary text-center text-balance" data-design-text-token="caption">
+          忘记主密码无法找回 · 所有密钥仅存于本机
+        </p>
+      </form>
+
+      <!-- Bottom Secondary Row -->
+      <footer class="w-full pt-4 border-t border-dark-border-subtle flex items-center justify-center gap-4">
+        <button type="button" class="font-label text-label-sm text-dark-on-surface-secondary hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">切换数据文件</button>
+        <span class="font-label text-label-sm text-dark-border-strong" data-design-text-token="label-sm">|</span>
+        <button type="button" class="font-label text-label-sm text-dark-on-surface-secondary hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">恢复加密备份</button>
+      </footer>
+
+    </main>
+
+    <!-- Bottom-Left Status Indicator -->
+    <div class="fixed bottom-5 left-5 flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface border border-dark-border-subtle">
+      <span class="w-2 h-2 rounded-full bg-warning shrink-0"></span>
+      <span class="font-caption text-caption text-dark-on-surface-secondary" data-design-text-token="caption">Tox 后台待机中（锁屏不显示消息内容）</span>
+    </div>
+
+  </div>
+
+  <script>
+    const pwdInput = document.getElementById('master-password');
+    document.getElementById('toggle-master-eye').addEventListener('click', () => {
+      pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+    });
+  </script>
+
+
+</body></html>
