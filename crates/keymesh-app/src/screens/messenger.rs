@@ -2359,7 +2359,7 @@ fn render_add_friend_modal(
                                     .font(typography::font_body())
                                     .text_color(palette.text_primary)
                                     .hint_text(
-                                        RichText::new("你好，我是林工，请求添加你为好友")
+                                        RichText::new("你好，请求添加你为好友")
                                             .font(typography::font_body())
                                             .color(palette.text_muted),
                                     ),
@@ -2753,32 +2753,27 @@ fn send_chat_draft(state: &mut AppState, friend_id: &str) {
 }
 
 fn trigger_send_file(state: &mut AppState, friend_id: &str) {
-    let (file_name, size_bytes, is_demo) = if state.clipboard.dry_run {
-        ("keymesh_demo_bundle.pdf".to_owned(), 6_710_886_u64, true)
-    } else if let Some(path) = rfd::FileDialog::new()
+    if state.clipboard.dry_run {
+        return;
+    }
+    let Some(path) = rfd::FileDialog::new()
         .set_title("选择要通过 P2P 发送的文件")
         .pick_file()
-    {
-        let name = path
-            .file_name()
-            .and_then(|s| s.to_str())
-            .unwrap_or("attachment.bin")
-            .to_owned();
-        let size = std::fs::metadata(&path)
-            .map(|m| m.len().max(1024))
-            .unwrap_or(1_048_576);
-        (name, size, false)
-    } else {
-        ("keymesh_demo_notes.pdf".to_owned(), 4_928_307_u64, true)
+    else {
+        return;
     };
+    let file_name = path
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("attachment.bin")
+        .to_owned();
+    let size_bytes = std::fs::metadata(&path)
+        .map(|m| m.len().max(1024))
+        .unwrap_or(1_048_576);
 
     if let Ok(mid) = state.messenger.send_file(friend_id, &file_name, size_bytes) {
         let _ = state.messenger.accept_transfer(friend_id, &mid);
-        if is_demo {
-            state.show_toast(format!("已发起演示文件 P2P 传输：{}", file_name));
-        } else {
-            state.show_toast(format!("已开始 P2P 发送文件：{}", file_name));
-        }
+        state.show_toast(format!("已开始 P2P 发送文件：{}", file_name));
     }
 }
 

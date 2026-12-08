@@ -233,21 +233,12 @@ fn render_unlock_form(ui: &mut Ui, state: &mut AppState, palette: &ThemePalette)
                 .color(palette.text_secondary),
         );
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
-            let avail = ui.available_width();
-            let est = 250.0;
-            ui.add_space(((avail - est) * 0.5).max(0.0));
-            ui.label(
-                typography::mono_sm("演示主密码：keymesh-demo").color(palette.text_muted),
-            );
-            ui.label(typography::caption("·").color(palette.border_strong));
-            if subtle_link_button(ui, palette, "首次使用？创建新保险库").clicked() {
-                state.first_run_onboarding = true;
-                state.lock_input.clear();
-                state.lock_confirm_input.clear();
-                state.lock_error = None;
-            }
-        });
+        if subtle_link_button(ui, palette, "首次使用？创建新保险库").clicked() {
+            state.first_run_onboarding = true;
+            state.lock_input.clear();
+            state.lock_confirm_input.clear();
+            state.lock_error = None;
+        }
     });
 }
 
@@ -1056,25 +1047,7 @@ fn render_tox_network_summary_card(ui: &mut Ui, state: &mut AppState, palette: &
 
             if state.show_stun_turn_advanced {
                 ui.add_space(10.0);
-                Frame::new()
-                    .fill(inset_bg)
-                    .stroke(palette.stroke_subtle())
-                    .corner_radius(radius::sm())
-                    .inner_margin(Margin::same(10))
-                    .show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.label(
-                            typography::caption("自定义 STUN / TURN 中继地址（仅 WebRTC 穿透失败时回退）")
-                                .color(palette.text_secondary),
-                        );
-                        ui.add_space(6.0);
-                        ui.add_sized(
-                            vec2(ui.available_width(), 28.0),
-                            TextEdit::singleline(&mut state.identity.stun_turn_server)
-                                .font(typography::font_mono_code())
-                                .text_color(palette.text_primary),
-                        );
-                    });
+                render_stun_turn_editor(ui, state, palette, inset_bg);
             }
         });
     });
@@ -1356,14 +1329,51 @@ fn render_network_voice_detail_section(
         settings_row(ui, |ui| {
             ui.label(typography::label("STUN / TURN 中继服务器").color(palette.text_primary));
             ui.add_space(6.0);
+            render_stun_turn_editor(ui, state, palette, inset_bg);
+        });
+    });
+}
+
+fn render_stun_turn_editor(
+    ui: &mut Ui,
+    state: &mut AppState,
+    palette: &ThemePalette,
+    inset_bg: Color32,
+) {
+    let count = state.identity.stun_turn_list().len();
+    Frame::new()
+        .fill(inset_bg)
+        .stroke(palette.stroke_subtle())
+        .corner_radius(radius::sm())
+        .inner_margin(Margin::same(10))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                ui.label(
+                    typography::caption(format!(
+                        "每行一个免鉴权 STUN 节点（已配置 {} 个，默认内置中国大陆直连 + 国际备选）",
+                        count
+                    ))
+                    .color(palette.text_secondary),
+                );
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    if secondary_button(ui, palette, "恢复默认", Some(IconKind::RefreshCw))
+                        .clicked()
+                    {
+                        state.identity.reset_default_stun_turn();
+                        state.show_toast("已恢复默认 STUN / TURN 节点列表");
+                    }
+                });
+            });
+            ui.add_space(6.0);
             ui.add_sized(
-                vec2(ui.available_width(), 28.0),
-                TextEdit::singleline(&mut state.identity.stun_turn_server)
+                vec2(ui.available_width(), 112.0),
+                TextEdit::multiline(&mut state.identity.stun_turn_server)
+                    .desired_rows(6)
                     .font(typography::font_mono_code())
                     .text_color(palette.text_primary),
             );
         });
-    });
 }
 
 fn render_backup_section(ui: &mut Ui, state: &mut AppState, palette: &ThemePalette) {

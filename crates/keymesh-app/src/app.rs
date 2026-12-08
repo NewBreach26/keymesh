@@ -222,15 +222,14 @@ impl KeyMeshApp {
             return;
         }
 
-        let (ctrl_k, ctrl_l, esc, f2, f3, f4, f5) = ctx.input_mut(|i| {
+        let (ctrl_k, ctrl_l, esc, f2, f3, f4) = ctx.input_mut(|i| {
             let ctrl_k = i.consume_key(Modifiers::COMMAND, Key::K);
             let ctrl_l = i.consume_key(Modifiers::COMMAND, Key::L);
             let esc = i.consume_key(Modifiers::NONE, Key::Escape);
             let f2 = i.consume_key(Modifiers::NONE, Key::F2);
             let f3 = i.consume_key(Modifiers::NONE, Key::F3);
             let f4 = i.consume_key(Modifiers::NONE, Key::F4);
-            let f5 = i.consume_key(Modifiers::NONE, Key::F5);
-            (ctrl_k, ctrl_l, esc, f2, f3, f4, f5)
+            (ctrl_k, ctrl_l, esc, f2, f3, f4)
         });
 
         if f2 {
@@ -259,13 +258,6 @@ impl KeyMeshApp {
             }
             if esc {
                 self.state.close_transient_overlays();
-            }
-            if f5 {
-                if self.state.voice.is_idle() {
-                    let _ = self.state.voice.simulate_incoming();
-                } else {
-                    self.state.show_toast("当前已有通话进行中");
-                }
             }
         }
     }

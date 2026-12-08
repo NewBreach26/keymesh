@@ -87,7 +87,38 @@ fn dev(id: &str, name: &str, os: DeviceOs, sync_state: SyncState, last_seen: &st
     PairedDevice { id: id.into(), name: name.into(), os, sync_state, last_seen: last_seen.into() }
 }
 
+impl Default for DeviceMeshEngine {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl DeviceMeshEngine {
+    /// Production initial state: real local hostname/OS, zero pre-paired devices, fresh QR pairing session.
+    pub fn new() -> Self {
+        let current_device_name = std::env::var("COMPUTERNAME")
+            .or_else(|_| std::env::var("HOSTNAME"))
+            .ok()
+            .filter(|s| !s.trim().is_empty())
+            .unwrap_or_else(|| "本机设备".into());
+        let current_device_os = if cfg!(target_os = "macos") {
+            DeviceOs::MacOs
+        } else if cfg!(target_os = "linux") {
+            DeviceOs::Linux
+        } else {
+            DeviceOs::Windows
+        };
+        Self {
+            current_device_name,
+            current_device_os,
+            current_connected: true,
+            auto_sync: true,
+            devices: Vec::new(),
+            pairing: make_session(PAIRING_TTL_SECS),
+            sync_acc: 0.0,
+        }
+    }
+
     pub fn seeded_demo() -> Self {
         let pairing = PairingSession {
             pairing_code: "KM-7F9A-3C2E-8B10".into(),

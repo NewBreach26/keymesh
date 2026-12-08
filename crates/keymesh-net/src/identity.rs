@@ -23,6 +23,17 @@ impl OnlineStatus {
     }
 }
 
+/// Default public STUN servers prioritizing low-latency mainland China nodes plus global fallbacks.
+/// Users can append custom `turn:` relays (e.g. `turn:user:pass@host:3478`) one per line.
+pub const DEFAULT_STUN_TURN_SERVERS: &[&str] = &[
+    "stun:stun.qq.com:3478",
+    "stun:stun.miwifi.com:3478",
+    "stun:stun.chat.bilibili.com:3478",
+    "stun:stun.hitv.com:3478",
+    "stun:stun.cloudflare.com:3478",
+    "stun:stun.l.google.com:19302",
+];
+
 /// Tox-style identity: X25519 keypair + nospam + checksum.
 /// Tox ID = PUBLIC_KEY(32B) || NOSPAM(4B) || CHECKSUM(2B) => 76 uppercase hex chars.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -77,16 +88,41 @@ impl ToxIdentity {
 
     fn from_parts(secret_key: [u8; 32], nospam: [u8; 4]) -> Self {
         let public_key = PublicKey::from(&StaticSecret::from(secret_key)).to_bytes();
+        let nickname = std::env::var("USERNAME")
+            .or_else(|_| std::env::var("USER"))
+            .ok()
+            .filter(|s| !s.trim().is_empty())
+            .unwrap_or_else(|| "KeyMesh 用户".to_string());
         Self {
             secret_key,
             public_key,
             nospam,
-            nickname: "林工".to_string(),
-            status_message: "专注隐私，安全协作".to_string(),
+            nickname,
+            status_message: String::new(),
             online_status: OnlineStatus::Online,
             p2p_enabled: true,
-            stun_turn_server: "stun:stun.keymesh.local:3478".to_string(),
+            stun_turn_server: Self::default_stun_turn_text(),
         }
+    }
+
+    /// Default newline-separated STUN/TURN server list (mainland China + global fallbacks).
+    pub fn default_stun_turn_text() -> String {
+        DEFAULT_STUN_TURN_SERVERS.join("\n")
+    }
+
+    /// Parse configured STUN/TURN servers (one per line or comma-separated, ignoring empty lines).
+    pub fn stun_turn_list(&self) -> Vec<String> {
+        self.stun_turn_server
+            .split(|c| c == '\n' || c == '\r' || c == ',')
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && !s.starts_with('#'))
+            .map(ToOwned::to_owned)
+            .collect()
+    }
+
+    /// Restore the built-in default STUN/TURN server list.
+    pub fn reset_default_stun_turn(&mut self) {
+        self.stun_turn_server = Self::default_stun_turn_text();
     }
 
     pub fn public_key_bytes(&self) -> [u8; 32] {
@@ -149,10 +185,14 @@ mod tests {
     #[test]
     fn tox_id_is_76_uppercase_hex_with_valid_checksum() {
         let mut id = ToxIdentity::generate();
-        assert_eq!(id.nickname, "林工");
+        assert!(!id.nickname.is_empty());
         assert_eq!(id.online_status, OnlineStatus::Online);
         assert!(id.p2p_enabled);
         assert!(!id.stun_turn_server.is_empty());
+        let servers = id.stun_turn_list();
+        assert_eq!(servers.len(), DEFAULT_STUN_TURN_SERVERS.len());
+        assert!(servers.iter().any(|s| s.contains("stun.qq.com")));
+        assert!(servers.iter().any(|s| s.contains("stun.miwifi.com")));
 
         let tid = id.tox_id();
         assert_eq!(tid.len(), 76);

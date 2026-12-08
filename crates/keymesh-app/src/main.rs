@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 //! Native `eframe` entrypoint for KeyMesh with `--screenshot <preset> <output_abs_path.png>` CLI mode.
 
 use std::path::PathBuf;
@@ -71,7 +72,7 @@ fn build_preset_config(
     preset: &str,
     screenshot: Option<ScreenshotJob>,
 ) -> Result<LaunchConfig, String> {
-    let mut state = AppState::new();
+    let mut state = AppState::seeded_demo();
     state.clipboard.dry_run = screenshot.is_some();
 
     let mut is_mobile = false;

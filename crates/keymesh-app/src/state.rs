@@ -326,8 +326,80 @@ impl Default for AppState {
 }
 
 impl AppState {
-    /// Construct a fully seeded demo `AppState` ready for immediate interaction.
+    /// Construct a clean production `AppState` with zero mock/demo data.
+    ///
+    /// - If `vault.kmv` does not exist yet, opens on the First-Run Create Master Password screen.
+    /// - If `vault.kmv` already exists on disk, opens on the Master Password Unlock screen.
     pub fn new() -> Self {
+        let settings = AppSettings::default();
+        let vault_exists = settings.vault_file_path.exists();
+        let pwgen_config = PasswordGenConfig::default();
+        let pwgen_preview = generate_password(&pwgen_config);
+        let clipboard = ClipboardGuard::new(settings.clipboard_clear_secs);
+        let mesh = DeviceMeshEngine::new();
+        let rename_device_draft = mesh.current_device_name.clone();
+
+        Self {
+            locked: true,
+            first_run_onboarding: !vault_exists,
+            master_password: String::new(),
+            lock_input: String::new(),
+            lock_confirm_input: String::new(),
+            lock_show_password: false,
+            lock_error: None,
+
+            active_tab: NavTab::Vault,
+            settings_section: SettingsSection::Security,
+
+            vault: VaultStore::new(),
+            vault_filter: VaultFilter::All,
+            vault_search: String::new(),
+            selected_record_id: None,
+            editing_record: None,
+            creating_new_record: false,
+            detail_show_password: false,
+            delete_confirm_record_id: None,
+            mobile_vault_detail_open: false,
+            mobile_pwgen_open: false,
+
+            pwgen_config,
+            pwgen_preview,
+
+            quick_launcher_open: false,
+            quick_launcher_query: String::new(),
+            quick_launcher_selected: 0,
+
+            share_credential_modal: None,
+
+            identity: ToxIdentity::generate(),
+            messenger: MessengerEngine::new(),
+            mobile_chat_open: false,
+            chat_draft: String::new(),
+            tox_qr_modal_open: false,
+            add_friend_modal_open: false,
+            add_friend_tox_id: String::new(),
+            add_friend_msg: String::new(),
+            friend_requests_modal_open: false,
+            share_vault_picker_open: false,
+
+            voice: VoiceEngine::new(),
+            mesh,
+            renaming_device: false,
+            rename_device_draft,
+            unbind_confirm_device_id: None,
+            pairing_modal_open: false,
+
+            show_stun_turn_advanced: false,
+            change_pw_modal_open: false,
+
+            clipboard,
+            status_toast: None,
+            settings,
+        }
+    }
+
+    /// Construct a seeded demo `AppState` (used exclusively by `--screenshot` / `--preset` and tests).
+    pub fn seeded_demo() -> Self {
         let vault = VaultStore::seeded_demo();
         let selected_record_id = vault.records.first().map(|r| r.id.clone());
         let pwgen_config = PasswordGenConfig::default();
@@ -460,6 +532,9 @@ impl AppState {
         };
         let id = self.vault.upsert(record);
         self.selected_record_id = Some(id.clone());
+        if !self.master_password.is_empty() && !self.clipboard.dry_run {
+            let _ = self.save_vault_to_disk();
+        }
         self.show_toast(format!("已将「{}」保存到保险库", payload.title));
         id
     }
@@ -492,17 +567,24 @@ impl AppState {
                 return false;
             }
             self.master_password = self.lock_input.clone();
+            if !self.clipboard.dry_run {
+                if let Err(err) = self.save_vault_to_disk() {
+                    self.master_password.clear();
+                    self.lock_error = Some(format!("初始化本地加密保险库失败: {err}"));
+                    return false;
+                }
+            }
             self.first_run_onboarding = false;
             self.locked = false;
             self.lock_input.clear();
             self.lock_confirm_input.clear();
             self.lock_show_password = false;
             self.lock_error = None;
-            self.show_toast("主密码已创建，保险库已解锁");
+            self.show_toast("主密码已创建，本地加密保险库已就绪");
             return true;
         }
 
-        if self.lock_input == self.master_password {
+        if !self.master_password.is_empty() && self.lock_input == self.master_password {
             self.locked = false;
             self.lock_input.clear();
             self.lock_show_password = false;
@@ -510,7 +592,7 @@ impl AppState {
             return true;
         }
 
-        // Also allow unlocking an existing on-disk encrypted vault file if present.
+        // Unlock existing on-disk encrypted vault file.
         if self.settings.vault_file_path.exists() {
             if let Ok(loaded) = VaultStore::load_encrypted(&self.settings.vault_file_path, &self.lock_input) {
                 self.vault = loaded;
@@ -524,7 +606,7 @@ impl AppState {
             }
         }
 
-        self.lock_error = Some("主密码错误，请重试（演示密码：keymesh-demo）".to_owned());
+        self.lock_error = Some("主密码错误，无法解密本地保险库".to_owned());
         false
     }
 
@@ -667,8 +749,19 @@ mod tests {
     }
 
     #[test]
+    fn production_state_has_no_demo_data() {
+        let state = AppState::new();
+        assert!(state.locked);
+        assert!(state.master_password.is_empty());
+        assert_eq!(state.vault.count_total(), 0);
+        assert!(state.messenger.friends.is_empty());
+        assert!(state.messenger.friend_requests.is_empty());
+        assert!(state.mesh.devices.is_empty());
+    }
+
+    #[test]
     fn app_state_lock_and_unlock_flow() {
-        let mut state = AppState::new();
+        let mut state = AppState::seeded_demo();
         state.clipboard.dry_run = true;
         assert!(!state.locked);
 
@@ -693,6 +786,7 @@ mod tests {
     #[test]
     fn save_shared_credential_appends_to_vault() {
         let mut state = AppState::new();
+        state.clipboard.dry_run = true;
         let before = state.vault.count_total();
         let payload = SharedCredentialPayload {
             title: "测试共享凭证".into(),
@@ -700,7 +794,7 @@ mod tests {
             username: "shared_ops".into(),
             password: "Sh@red2026!".into(),
             tags: vec!["内网系统".into()],
-            notes: "来自陈明".into(),
+            notes: "测试备注".into(),
         };
         let id = state.save_shared_credential_to_vault(&payload);
         assert_eq!(state.vault.count_total(), before + 1);
@@ -712,17 +806,6 @@ mod tests {
     fn tick_returns_false_when_completely_idle() {
         let mut state = AppState::new();
         state.clipboard.dry_run = true;
-        // Stop seeded syncing device & move away from Devices tab to verify zero-idle CPU contract
-        for d in &mut state.mesh.devices {
-            d.sync_state = SyncState::Synced;
-        }
-        for f in &mut state.messenger.friends {
-            for m in &mut f.messages {
-                if let MessageKind::FileTransfer(ft) = &mut m.kind {
-                    ft.status = TransferStatus::Completed;
-                }
-            }
-        }
         state.active_tab = NavTab::Vault;
         assert!(!state.tick(0.25));
     }
