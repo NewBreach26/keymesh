@@ -223,7 +223,7 @@ impl Default for AppSettings {
             .join("vault.kmv");
 
         Self {
-            theme_mode: ThemeMode::Dark,
+            theme_mode: ThemeMode::Light,
             auto_lock_minutes: 15,
             lock_on_os_lock: true,
             clipboard_clear_secs: 20,

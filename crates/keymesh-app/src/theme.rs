@@ -6,7 +6,8 @@
 //! - High-contrast Simplified Chinese + monospace hierarchy
 
 use egui::{
-    Color32, Context, FontFamily, FontId, Shadow, Stroke, TextStyle, Theme, Visuals,
+    Color32, Context, FontFamily, FontId, Shadow, Stroke, SystemTheme, TextStyle, Theme,
+    ThemePreference, ViewportCommand, Visuals,
 };
 
 /// Construct an opaque [`Color32`] from `0xRRGGBB`.
@@ -22,8 +23,8 @@ pub const fn hex(rgb: u32) -> Color32 {
 /// User-selectable color theme mode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ThemeMode {
-    #[default]
     Dark,
+    #[default]
     Light,
     System,
 }
@@ -545,7 +546,17 @@ pub fn apply_theme(ctx: &Context, mode: ThemeMode) -> ThemePalette {
         FontId::new(typography::MONO_CODE_PX, FontFamily::Monospace),
     );
 
+    ctx.set_theme(match mode {
+        ThemeMode::Dark => ThemePreference::Dark,
+        ThemeMode::Light => ThemePreference::Light,
+        ThemeMode::System => ThemePreference::System,
+    });
     ctx.set_style(style);
+    ctx.send_viewport_cmd(ViewportCommand::SetTheme(match mode {
+        ThemeMode::Dark => SystemTheme::Dark,
+        ThemeMode::Light => SystemTheme::Light,
+        ThemeMode::System => SystemTheme::SystemDefault,
+    }));
     p
 }
 
@@ -622,6 +633,11 @@ mod tests {
         assert_eq!(style.visuals.window_stroke.width, 1.0);
         assert_eq!(style.visuals.widgets.inactive.bg_stroke.width, 1.0);
         assert_eq!(style.visuals.panel_fill, p.canvas);
+    }
+
+    #[test]
+    fn default_theme_mode_is_light() {
+        assert_eq!(ThemeMode::default(), ThemeMode::Light);
     }
 
     #[test]
