@@ -896,13 +896,17 @@ fn render_shortcuts_and_system_card(ui: &mut Ui, state: &mut AppState, palette: 
                 ui.label(typography::label("外观主题").color(palette.text_primary));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     let mut idx = state.settings.theme_mode.to_index();
-                    ui.allocate_ui(vec2(216.0, 32.0), |ui| {
-                        if segmented_control(ui, palette, &["深色", "浅色", "跟随系统"], &mut idx)
-                            .changed()
-                        {
-                            state.settings.theme_mode = ThemeMode::from_index(idx);
-                        }
-                    });
+                    ui.allocate_ui_with_layout(
+                        vec2(216.0, 32.0),
+                        Layout::left_to_right(Align::Center),
+                        |ui| {
+                            if segmented_control(ui, palette, &["深色", "浅色", "跟随系统"], &mut idx)
+                                .changed()
+                            {
+                                state.settings.theme_mode = ThemeMode::from_index(idx);
+                            }
+                        },
+                    );
                 });
             });
         });
@@ -918,22 +922,26 @@ fn render_shortcuts_and_system_card(ui: &mut Ui, state: &mut AppState, palette: 
                         LayoutViewportMode::MobilePreview => 1,
                         LayoutViewportMode::TrayStandbyPreview => 2,
                     };
-                    ui.allocate_ui(vec2(270.0, 32.0), |ui| {
-                        if segmented_control(
-                            ui,
-                            palette,
-                            &["桌面工作台", "手机 390×844", "托盘悬浮窗"],
-                            &mut mode_idx,
-                        )
-                        .changed()
-                        {
-                            state.settings.layout_mode = match mode_idx {
-                                1 => LayoutViewportMode::MobilePreview,
-                                2 => LayoutViewportMode::TrayStandbyPreview,
-                                _ => LayoutViewportMode::Desktop,
-                            };
-                        }
-                    });
+                    ui.allocate_ui_with_layout(
+                        vec2(270.0, 32.0),
+                        Layout::left_to_right(Align::Center),
+                        |ui| {
+                            if segmented_control(
+                                ui,
+                                palette,
+                                &["桌面工作台", "手机 390×844", "托盘悬浮窗"],
+                                &mut mode_idx,
+                            )
+                            .changed()
+                            {
+                                state.settings.layout_mode = match mode_idx {
+                                    1 => LayoutViewportMode::MobilePreview,
+                                    2 => LayoutViewportMode::TrayStandbyPreview,
+                                    _ => LayoutViewportMode::Desktop,
+                                };
+                            }
+                        },
+                    );
                 });
             });
         });

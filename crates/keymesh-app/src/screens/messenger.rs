@@ -988,7 +988,7 @@ fn render_text_bubble(
 
     let meta_text = if msg.outgoing {
         match msg.delivery {
-            DeliveryState::Delivered => format!("{} ✓✓", msg.time),
+            DeliveryState::Delivered => format!("{} 已送达", msg.time),
             DeliveryState::Sending => format!("{} 发送中", msg.time),
             DeliveryState::QueuedOffline => format!("{} 等待送达", msg.time),
         }
@@ -1036,9 +1036,13 @@ fn render_text_bubble(
                             egui::Label::new(typography::body(text).color(palette.text_primary))
                                 .wrap(),
                         );
-                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            ui.label(typography::mono_sm(&meta_text).color(meta_color));
-                        });
+                        ui.allocate_ui_with_layout(
+                            vec2(inner_w, 16.0),
+                            Layout::right_to_left(Align::Center),
+                            |ui| {
+                                ui.label(typography::mono_sm(&meta_text).color(meta_color));
+                            },
+                        );
                     });
                 });
         });
@@ -1056,12 +1060,19 @@ fn render_text_bubble(
                 .inner_margin(Margin::symmetric(12, 9))
                 .show(ui, |ui| {
                     ui.set_width(inner_w);
-                    ui.spacing_mut().item_spacing.y = 4.0;
-                    ui.add(
-                        egui::Label::new(typography::body(text).color(palette.text_primary)).wrap(),
-                    );
-                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        ui.label(typography::mono_sm(&meta_text).color(meta_color));
+                    ui.with_layout(Layout::top_down(Align::LEFT), |ui| {
+                        ui.spacing_mut().item_spacing.y = 4.0;
+                        ui.add(
+                            egui::Label::new(typography::body(text).color(palette.text_primary))
+                                .wrap(),
+                        );
+                        ui.allocate_ui_with_layout(
+                            vec2(inner_w, 16.0),
+                            Layout::right_to_left(Align::Center),
+                            |ui| {
+                                ui.label(typography::mono_sm(&meta_text).color(meta_color));
+                            },
+                        );
                     });
                 });
         });
@@ -1519,9 +1530,9 @@ fn render_desktop_composer(
             palette.stroke_subtle(),
         );
 
-        for emoji in ["👍", "🔒", "✅"] {
-            if quick_emoji_button(ui, palette, emoji).clicked() {
-                state.chat_draft.push_str(emoji);
+        for phrase in ["收到", "已核验", "稍后语音"] {
+            if quick_phrase_chip(ui, palette, phrase).clicked() {
+                state.chat_draft.push_str(phrase);
             }
         }
     });
@@ -1541,7 +1552,7 @@ fn render_desktop_composer(
     };
 
     let mut send_clicked = false;
-    ui.with_layout(Layout::left_to_right(Align::Max), |ui| {
+    ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 10.0;
         let send_btn_w = 84.0;
         let input_w = (ui.available_width() - send_btn_w - 10.0).max(120.0);
@@ -1572,8 +1583,10 @@ fn render_desktop_composer(
                                 .color(palette.text_muted),
                         ),
                 );
-                ui.ctx()
-                    .data_mut(|d| d.insert_temp(focus_id, edit_resp.has_focus()));
+                // NOTE: query focus BEFORE taking the ctx write-lock in `data_mut`
+                // (calling `has_focus()` inside `data_mut` deadlocks the context RwLock).
+                let has_focus = edit_resp.has_focus();
+                ui.ctx().data_mut(|d| d.insert_temp(focus_id, has_focus));
             });
 
         if primary_button(ui, palette, "发送", Some(IconKind::Send)).clicked() {
@@ -1628,22 +1641,37 @@ fn composer_tool_button(
     resp
 }
 
-fn quick_emoji_button(ui: &mut Ui, palette: &ThemePalette, emoji: &str) -> Response {
-    let (rect, resp) = ui.allocate_exact_size(vec2(28.0, 26.0), Sense::click());
+fn quick_phrase_chip(ui: &mut Ui, palette: &ThemePalette, phrase: &str) -> Response {
+    let galley = ui.painter().layout_no_wrap(
+        phrase.to_owned(),
+        typography::font_label_sm(),
+        palette.text_secondary,
+    );
+    let desired = vec2(galley.size().x + 16.0, 22.0);
+    let (rect, resp) = ui.allocate_exact_size(desired, Sense::click());
     if ui.is_rect_visible(rect) {
-        if resp.hovered() {
-            ui.painter()
-                .rect_filled(rect, radius::sm(), palette.surface_hover);
-        }
-        ui.painter().text(
-            rect.center(),
-            Align2::CENTER_CENTER,
-            emoji,
-            typography::font_body(),
-            palette.text_primary,
+        let bg = if resp.hovered() {
+            palette.surface_hover
+        } else {
+            palette.surface
+        };
+        ui.painter()
+            .rect(rect, radius::pill(), bg, palette.stroke_subtle(), StrokeKind::Inside);
+        let fg = if resp.hovered() {
+            palette.text_primary
+        } else {
+            palette.text_secondary
+        };
+        ui.painter().galley(
+            pos2(
+                rect.center().x - galley.size().x * 0.5,
+                rect.center().y - galley.size().y * 0.5,
+            ),
+            galley,
+            fg,
         );
     }
-    resp.on_hover_text(format!("插入 {emoji}"))
+    resp.on_hover_text(format!("插入快捷短语「{phrase}」"))
 }
 
 // ───────────────────────── Mobile M3 Friend List ─────────────────────────
@@ -1656,8 +1684,12 @@ fn render_mobile_friend_list(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
         .fill(palette.sidebar)
         .inner_margin(Margin::symmetric(16, 10))
         .show(ui, |ui| {
-            ui.set_min_height(36.0);
-            ui.horizontal_centered(|ui| {
+            let header_w = ui.available_width();
+            ui.allocate_ui_with_layout(
+                vec2(header_w, 36.0),
+                Layout::left_to_right(Align::Center),
+                |ui| {
+                ui.set_min_size(vec2(header_w, 36.0));
                 ui.label(typography::page_title("通讯").color(palette.text_primary));
                 ui.add_space(8.0);
                 let dot_c = if state.identity.p2p_enabled {
@@ -1689,7 +1721,8 @@ fn render_mobile_friend_list(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                         state.tox_qr_modal_open = true;
                     }
                 });
-            });
+                },
+            );
         });
     divider(ui, palette);
 

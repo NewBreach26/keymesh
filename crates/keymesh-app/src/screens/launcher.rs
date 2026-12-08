@@ -137,7 +137,7 @@ fn show_locked_quick_unlock(
                     {
                         state.quick_launcher_open = false;
                     }
-                    if primary_button(ui, palette, "解锁 ↵", None).clicked() {
+                    if primary_button(ui, palette, "解锁 Enter", None).clicked() {
                         attempt_unlock = true;
                     }
                     let eye = if state.lock_show_password {
@@ -441,7 +441,7 @@ fn show_launcher_row(
             ui.set_min_size(vec2((row_w - 32.0).max(200.0), row_h - 16.0));
             ui.set_max_size(vec2((row_w - 32.0).max(200.0), row_h - 16.0));
 
-            let actions_w = if is_selected { 246.0 } else { 0.0 };
+            let actions_w = if is_selected { 268.0 } else { 0.0 };
             let left_w = ((row_w - 32.0) - actions_w - if is_selected { 8.0 } else { 0.0 }).max(140.0);
 
             ui.horizontal(|ui| {
@@ -510,7 +510,7 @@ fn show_launcher_row(
                         if launcher_inline_action(ui, palette, "账号 Ctrl+U", false).clicked() {
                             action = Some(LauncherRowAction::CopyUser(idx));
                         }
-                        if launcher_inline_action(ui, palette, "打开 ↵", true).clicked() {
+                        if launcher_inline_action(ui, palette, "打开 Enter", true).clicked() {
                             action = Some(LauncherRowAction::Open(idx));
                         }
                     });

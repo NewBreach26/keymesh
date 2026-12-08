@@ -527,6 +527,7 @@ fn show_desktop_vault_row(
     let show_actions = is_selected || was_hovered;
 
     let inner = active_row_frame(ui, palette, is_selected, |ui| {
+        ui.set_width(ui.available_width());
         ui.set_min_height(40.0);
         let row_w = ui.available_width();
         let actions_w = if show_actions { 84.0 } else { 0.0 };
@@ -924,7 +925,9 @@ fn show_desktop_detail_panel(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                                     // Row: 账号
                                     detail_kv_container(ui, |ui| {
                                         ui.horizontal(|ui| {
+                                            ui.spacing_mut().item_spacing.x = 12.0;
                                             ui.allocate_ui(vec2(72.0, 24.0), |ui| {
+                                                ui.set_min_width(72.0);
                                                 ui.label(
                                                     typography::label_sm("账号")
                                                         .color(palette.text_secondary),
@@ -952,7 +955,9 @@ fn show_desktop_detail_panel(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                                     // Row: 密码
                                     detail_kv_container(ui, |ui| {
                                         ui.horizontal(|ui| {
+                                            ui.spacing_mut().item_spacing.x = 12.0;
                                             ui.allocate_ui(vec2(72.0, 24.0), |ui| {
+                                                ui.set_min_width(72.0);
                                                 ui.label(
                                                     typography::label_sm("密码")
                                                         .color(palette.text_secondary),
@@ -1007,7 +1012,9 @@ fn show_desktop_detail_panel(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                                     // Row: 标签
                                     detail_kv_container(ui, |ui| {
                                         ui.horizontal(|ui| {
+                                            ui.spacing_mut().item_spacing.x = 12.0;
                                             ui.allocate_ui(vec2(72.0, 24.0), |ui| {
+                                                ui.set_min_width(72.0);
                                                 ui.label(
                                                     typography::label_sm("标签")
                                                         .color(palette.text_secondary),
@@ -1036,7 +1043,9 @@ fn show_desktop_detail_panel(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                                     // Row: 扩展字段
                                     detail_kv_container(ui, |ui| {
                                         ui.horizontal_top(|ui| {
+                                            ui.spacing_mut().item_spacing.x = 12.0;
                                             ui.allocate_ui(vec2(72.0, 22.0), |ui| {
+                                                ui.set_min_width(72.0);
                                                 ui.add_space(2.0);
                                                 ui.label(
                                                     typography::label_sm("扩展字段")
@@ -1071,7 +1080,9 @@ fn show_desktop_detail_panel(ui: &mut Ui, state: &mut AppState, palette: &ThemeP
                                     // Row: 备注
                                     detail_kv_container(ui, |ui| {
                                         ui.horizontal_top(|ui| {
+                                            ui.spacing_mut().item_spacing.x = 12.0;
                                             ui.allocate_ui(vec2(72.0, 22.0), |ui| {
+                                                ui.set_min_width(72.0);
                                                 ui.label(
                                                     typography::label_sm("备注")
                                                         .color(palette.text_secondary),

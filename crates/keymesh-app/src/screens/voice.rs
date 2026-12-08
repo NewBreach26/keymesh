@@ -1024,7 +1024,10 @@ pub fn show_mobile_call(ui: &mut Ui, state: &mut AppState, palette: &ThemePalett
                     ui.add_space(18.0);
 
                     let half_w = (full_w * 0.5).max(120.0);
-                    ui.horizontal(|ui| {
+                    ui.allocate_ui_with_layout(
+                        vec2(full_w, 90.0),
+                        Layout::left_to_right(Align::TOP),
+                        |ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
                         ui.allocate_ui_with_layout(
                             vec2(half_w, 86.0),
@@ -1068,7 +1071,8 @@ pub fn show_mobile_call(ui: &mut Ui, state: &mut AppState, palette: &ThemePalett
                                 ui.label(typography::label_sm("接听").color(palette.security));
                             },
                         );
-                    });
+                        },
+                    );
                 } else {
                     // Centered 68px red hang-up button
                     if circular_call_button(
@@ -1090,7 +1094,10 @@ pub fn show_mobile_call(ui: &mut Ui, state: &mut AppState, palette: &ThemePalett
 
                     // 3 circular 60px buttons: 静音 | 扬声器 | 切回聊天
                     let col_w = ((full_w - 16.0) / 3.0).max(80.0);
-                    ui.horizontal(|ui| {
+                    ui.allocate_ui_with_layout(
+                        vec2(full_w, 88.0),
+                        Layout::left_to_right(Align::TOP),
+                        |ui| {
                         ui.add_space(8.0);
                         ui.spacing_mut().item_spacing.x = 0.0;
 
@@ -1189,7 +1196,8 @@ pub fn show_mobile_call(ui: &mut Ui, state: &mut AppState, palette: &ThemePalett
                                 );
                             },
                         );
-                    });
+                        },
+                    );
                 }
             });
         });
