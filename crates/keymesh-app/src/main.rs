@@ -190,9 +190,21 @@ fn build_preset_config(
             is_mobile = true;
             state.settings.theme_mode = ThemeMode::Dark;
             state.active_tab = NavTab::Messenger;
-            state.mobile_chat_open = false;
+            state.mobile_chat_open = true;
         }
         "m3-light" => {
+            is_mobile = true;
+            state.settings.theme_mode = ThemeMode::Light;
+            state.active_tab = NavTab::Messenger;
+            state.mobile_chat_open = true;
+        }
+        "m3-list-dark" => {
+            is_mobile = true;
+            state.settings.theme_mode = ThemeMode::Dark;
+            state.active_tab = NavTab::Messenger;
+            state.mobile_chat_open = false;
+        }
+        "m3-list-light" => {
             is_mobile = true;
             state.settings.theme_mode = ThemeMode::Light;
             state.active_tab = NavTab::Messenger;
@@ -203,12 +215,14 @@ fn build_preset_config(
             state.settings.theme_mode = ThemeMode::Dark;
             state.active_tab = NavTab::Messenger;
             state.mobile_chat_open = true;
+            configure_demo_active_call(&mut state);
         }
         "m4-light" => {
             is_mobile = true;
             state.settings.theme_mode = ThemeMode::Light;
             state.active_tab = NavTab::Messenger;
             state.mobile_chat_open = true;
+            configure_demo_active_call(&mut state);
         }
         "m5-dark" => {
             is_mobile = true;
